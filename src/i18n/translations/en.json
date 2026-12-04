@@ -486,6 +486,143 @@
         "answers": "From the answers",
         "none": "Nothing recorded"
       }
+    },
+    "choose": "Choose a report",
+    "nothing": "Nothing to show.",
+    "tohu": {
+      "title": "Practices at the TOHU",
+      "help": "How many people come to the practices at the TOHU and who comes, for the chosen season."
+    },
+    "attendance": {
+      "title": "Attendance by member",
+      "help": "How many practices each member came to during the season, and the share of the season's practices."
+    },
+    "trend": {
+      "title": "Attendance over time",
+      "help": "How many came to each practice of the season, and the average month by month."
+    },
+    "reliability": {
+      "title": "Reliability of the answers",
+      "help": "Did those who said \"yes\" come? Only events where presence was taken."
+    },
+    "dropping": {
+      "title": "Members drifting away",
+      "help": "Regulars who have not come for a while: worth reaching out before they go on pause."
+    },
+    "newcomers": {
+      "title": "Newcomers",
+      "help": "People who came for the first time during the season: how often did they come back?"
+    },
+    "notCercle": {
+      "title": "Not yet registered with the Cercle",
+      "help": "Members who came during the season and are not registered with the Cercle culturel catalan for this season."
+    },
+    "dues": {
+      "title": "Dues status",
+      "help": "For each collection of the season: paid, exempt and not paid yet."
+    },
+    "unpaidAttendees": {
+      "title": "Attendees who have not paid",
+      "help": "Members who came to at least 2 practices of the season and have not paid a collection that is due."
+    },
+    "shirts": {
+      "title": "Shirt inventory",
+      "help": "Shirt sizes of the active members, and the active members without a shirt."
+    },
+    "musicians": {
+      "title": "Musicians' attendance",
+      "help": "The rehearsals of the musicians this season, and the musicians at the presentations."
+    },
+    "presentations": {
+      "title": "Presentations attendance",
+      "help": "Who took part in the presentations of the season."
+    },
+    "sum": {
+      "events": "events",
+      "average": "present on average",
+      "max": "most present",
+      "people": "different people",
+      "eventsWithPresence": "events with presence taken",
+      "yesWhoCame": "of the \"yes\" came",
+      "yesAbsent": "\"yes\" but absent",
+      "cameWithoutYes": "came without \"yes\"",
+      "dropping": "members to reach out to",
+      "newcomers": "newcomers",
+      "after1": "came back after 1 month",
+      "after3": "came back after 3 months",
+      "after6": "came back after 6 months",
+      "stillComing": "still coming",
+      "notCercle": "not registered with the Cercle",
+      "concerned": "members concerned",
+      "collected": "recorded as paid",
+      "unpaidAttendees": "attendees to remind",
+      "activeMembers": "active members",
+      "withShirt": "with a shirt",
+      "withoutShirt": "without a shirt",
+      "musicians": "musicians"
+    },
+    "tables": {
+      "members": "Members",
+      "months": "Average by month",
+      "practices": "Practices",
+      "collections": "Collections",
+      "sizes": "Sizes",
+      "withoutShirt": "Active members without a shirt",
+      "musicians": "Musicians",
+      "rehearsals": "Rehearsals",
+      "musiciansAtPresentations": "Musicians at the presentations",
+      "presentations": "Presentations"
+    },
+    "col": {
+      "member": "Member",
+      "count": "Came",
+      "percent": "Share",
+      "lastVisit": "Last visit",
+      "date": "Date",
+      "event": "Event",
+      "source": "Source",
+      "month": "Month",
+      "practices": "Practices",
+      "average": "Average",
+      "yesCame": "\"Yes\" and came",
+      "yesAbsent": "\"Yes\" and absent",
+      "cameWithoutYes": "Came without \"yes\"",
+      "reliability": "Reliability",
+      "recent": "Practices (6 months)",
+      "weeks": "Weeks away",
+      "firstVisit": "First visit",
+      "visits": "Visits",
+      "stillComing": "Still coming",
+      "seasonVisits": "Visits this season",
+      "kind": "Collection",
+      "amount": "Amount",
+      "dueDate": "Due",
+      "paid": "Paid",
+      "exempt": "Exempt",
+      "unpaid": "Not paid",
+      "collected": "Total",
+      "size": "Size",
+      "memberType": "Type",
+      "rehearsals": "Rehearsals",
+      "presentations": "Presentations",
+      "musicians": "Musicians"
+    },
+    "notes": {
+      "reliability": "\"Reliability\": the share of \"yes\" where the person really came.",
+      "dropping": "Active members who came to at least 3 practices in the last 6 months, but to none in the last 4 weeks.",
+      "newcomers": "\"Still coming\": came in the last 60 days. \"Came back after 1 month\": came at least once 1 month or more after their first visit.",
+      "noCercle": "No Cercle registration collection for this season.",
+      "notCercle": "Without canalla and guests. Visits to every type of event count.",
+      "noDues": "No collection for this season.",
+      "dues": "\"Not paid\" counts the active members (without canalla and guests) who neither paid nor were exempted.",
+      "unpaidAttendees": "Active members, without canalla and guests. Remind them tactfully: sending stays manual.",
+      "tohu": "A practice is at the TOHU when its location or its name contains \"TOHU\". When presence was not taken, those who answered \"yes\" are counted."
+    },
+    "tags": {
+      "answers": "From the answers",
+      "yes": "Yes",
+      "no": "No",
+      "canalla": "Canalla"
     }
   }
 }

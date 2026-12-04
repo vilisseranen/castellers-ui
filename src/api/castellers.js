@@ -322,6 +322,9 @@ export default {
   async getDuesAttendance() {
     return apiCall("GET", `/dues/attendance`, {}, null);
   },
+  async getReportData() {
+    return apiCall("GET", `/reports/data`, {}, null);
+  },
   async getLastPracticesReport() {
     return apiCall("GET", `/reports/last-practices`, {}, null);
   },

@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.23.0] - 2026-12-03
+
+Twelve new reports for the admins. Needs API 0.39.0.
+
+### Added
+
+- In "Rapports", a menu to choose the report and, for most of them, the season (October to September, like the Cercle). The last report opened is remembered on the device.
+- Pratiques à la TOHU: how many came to each practice at the TOHU (location or name containing "TOHU") and how often each member came.
+- Assiduité par membre, Évolution de la fréquentation (with the average by month), Fiabilité des réponses (who said "yes" and came, or not), Membres qui décrochent (regulars with no practice for 4 weeks), Parcours des nouveaux, Pas encore inscrits au Cercle, État des cotisations, Présents qui n'ont pas payé, Inventaire des chemises, Présence des musiciens and Présences aux actuacions.
+- Everywhere, when nobody was marked present at an event, the members who answered "yes" are counted instead, as in the report of the last practices.
+
 ## [1.22.0] - 2026-12-03
 
 A new "Rapports" section, for admins only. Needs API 0.38.0.
