@@ -110,6 +110,8 @@
     "updateButton": "Update the event",
     "deleteNotify": "Tell the members by email",
     "deleteNotifyHelp": "Untick to delete without sending a notice, for example for an event created by mistake.",
+    "createNotify": "Tell the members by email",
+    "createNotifyHelp": "Tick to send the members a notice about the new event. By default, no email is sent; the usual reminders are still sent.",
     "updateNotify": "Tell the members by email",
     "updateNotifyHelp": "Untick to save without sending a notice, for example to fix a typo.",
     "cancelled": "Cancelled",

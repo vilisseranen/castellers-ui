@@ -64,6 +64,8 @@
     "updateButton": "Modificar l'esdeveniment",
     "deleteNotify": "Avisar els membres per correu",
     "deleteNotifyHelp": "Desmarca-ho per eliminar sense enviar cap avís, per exemple per a un esdeveniment creat per error.",
+    "createNotify": "Avisar els membres per correu",
+    "createNotifyHelp": "Marca-ho per enviar als membres un avís del nou esdeveniment. Per defecte, no s'envia cap correu; els recordatoris habituals s'envien igualment.",
     "updateNotify": "Avisar els membres per correu",
     "updateNotifyHelp": "Desmarca-ho per desar sense enviar cap avís, per exemple per corregir una errada.",
     "cancelled": "Anul·lat",

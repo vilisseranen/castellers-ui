@@ -110,6 +110,8 @@
     "updateButton": "Modifier l'évènement",
     "deleteNotify": "Prévenir les membres par courriel",
     "deleteNotifyHelp": "Décoche pour supprimer sans envoyer d'avis, par exemple pour un évènement créé par erreur.",
+    "createNotify": "Prévenir les membres par courriel",
+    "createNotifyHelp": "Coche pour envoyer un avis du nouvel évènement aux membres. Par défaut, aucun courriel n'est envoyé ; les rappels habituels sont envoyés quand même.",
     "updateNotify": "Prévenir les membres par courriel",
     "updateNotifyHelp": "Décoche pour enregistrer sans envoyer d'avis, par exemple pour corriger une coquille.",
     "cancelled": "Annulé",

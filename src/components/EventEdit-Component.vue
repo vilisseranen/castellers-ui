@@ -271,6 +271,14 @@
         <div class="field is-12 column" v-if="!readonly">
           <!-- Members are only told about changes to an event still to come:
                the choice is only offered then, as for a deletion. -->
+          <!-- A new event is only announced when the admin asks for it. -->
+          <div class="field" v-if="actionLabel === 'create' && upcoming">
+            <label class="checkbox">
+              <input type="checkbox" v-model="notifyOnCreate" />
+              {{ $t("events.createNotify") }}
+            </label>
+            <p class="help">{{ $t("events.createNotifyHelp") }}</p>
+          </div>
           <div class="field" v-if="actionLabel === 'update' && upcoming">
             <label class="checkbox">
               <input type="checkbox" v-model="notifyMembers" />
@@ -741,6 +749,8 @@ export default {
       isLoading: false,
       // Tell the members by email when an upcoming event is updated.
       notifyMembers: true,
+      // Tell the members by email about a new event: off unless ticked.
+      notifyOnCreate: false,
       table,
       displayAllMembers: false,
       recurring: false,
@@ -1237,12 +1247,15 @@ export default {
     eventEdit() {
       const self = this;
       self.isLoading = true;
-      const notify = !self.upcoming || self.notifyMembers;
+      const notify = self.event.uuid
+        ? !self.upcoming || self.notifyMembers
+        : self.upcoming && self.notifyOnCreate;
       this.editEvent({ event: self.currentEvent, notify })
         .then(function (response) {
           self.isLoading = false;
           // Back to the default for the next change.
           self.notifyMembers = true;
+          self.notifyOnCreate = false;
           if (!self.event.uuid) {
             self.$router.push({ path: `/eventEdit/${response.data.uuid}` });
             self.loadEvent(response.data.uuid);
