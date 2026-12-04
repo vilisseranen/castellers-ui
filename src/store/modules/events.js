@@ -104,6 +104,7 @@ const actions = {
     });
   },
   // notify false: the members are not told that the event was updated.
+  // For a new event, the members are only told when notify is true.
   async editEvent(context, { event, notify = true }) {
     if (event.uuid !== undefined) {
       for (let i = 0; i < context.state.events.length; i++) {
@@ -113,7 +114,7 @@ const actions = {
       }
       return api.editEvent(event, notify);
     } else {
-      return api.createEvent(event);
+      return api.createEvent(event, notify === true);
     }
   },
   async presenceEvent(context, { eventUuid, memberUuid, presence }) {

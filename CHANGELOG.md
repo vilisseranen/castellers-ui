@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.26.0] - 2026-12-04
+
+Requires API 0.40.0.
+
+### Changed
+
+- Creating an event no longer emails the members automatically. A new "Prévenir les membres par courriel" checkbox, unticked by default, is shown when creating an upcoming event; tick it to send the notice. The usual reminders are not affected.
+
 ## [1.25.0] - 2026-12-04
 
 ### Added

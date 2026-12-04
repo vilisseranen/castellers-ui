@@ -72,8 +72,11 @@ export default {
     const query = notify ? "" : "?notify=false";
     return apiCall("PUT", `/events/${event.uuid}${query}`, {}, event);
   },
-  async createEvent(event) {
-    return apiCall("POST", `/events`, {}, event);
+  // notify true: the members are told by email about the new event. Without
+  // it, the event is created without sending anything.
+  async createEvent(event, notify = false) {
+    const query = notify ? "?notify=true" : "";
+    return apiCall("POST", `/events${query}`, {}, event);
   },
   // notify false: the members are not told that the event was deleted.
   async deleteEvent(eventUuid, notify = true) {
