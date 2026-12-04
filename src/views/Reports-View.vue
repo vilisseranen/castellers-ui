@@ -12,7 +12,14 @@
           </select>
         </div>
       </div>
-      <div class="control" v-if="report && report.season && ctx">
+      <div class="control" v-if="report && report.period === 'year' && ctx">
+        <div class="select">
+          <select v-model.number="year" :aria-label="$t('reports.year')">
+            <option v-for="y in ctx.years" :key="y" :value="y">{{ y }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="control" v-if="report && report.period === 'season' && ctx">
         <div class="select">
           <select v-model.number="season" :aria-label="$t('dues.season')">
             <option v-for="s in ctx.seasons" :key="s" :value="s">
@@ -205,7 +212,7 @@
 <script>
 import { mapGetters } from "vuex";
 import api from "../api/castellers";
-import { REPORTS, prepare, seasonOf } from "../api/reports";
+import { REPORTS, prepare, seasonOf, yearOf } from "../api/reports";
 
 const STORAGE_KEY = "amunt.reports.selected";
 
@@ -221,6 +228,7 @@ export default {
     return {
       selected,
       season: seasonOf(Date.now() / 1000),
+      year: yearOf(Date.now() / 1000),
       loadingYears: true,
       years: [],
       ctx: null,
@@ -236,7 +244,10 @@ export default {
     },
     result() {
       if (!this.ctx || !this.report) return { summary: [], tables: [] };
-      return this.report.compute(this.ctx, this.season);
+      return this.report.compute(
+        this.ctx,
+        this.report.period === "year" ? this.year : this.season
+      );
     },
     openYear() {
       return this.years.length > 0 ? this.years[0].year : null;

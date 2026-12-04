@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.24.0] - 2026-12-03
+
+### Changed
+
+- The attendance reports (TOHU, attendance by member, attendance over time, reliability of the answers, newcomers, musicians, presentations) are now by calendar year (January to December, Montreal time) instead of the season of the Cercle. The dues reports (not registered with the Cercle, dues status, attendees who have not paid) keep the seasons, October to September.
+
 ## [1.23.0] - 2026-12-03
 
 Twelve new reports for the admins. Needs API 0.39.0.

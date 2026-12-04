@@ -491,15 +491,15 @@
     "nothing": "Nothing to show.",
     "tohu": {
       "title": "Practices at the TOHU",
-      "help": "How many people come to the practices at the TOHU and who comes, for the chosen season."
+      "help": "How many people come to the practices at the TOHU and who comes, for the chosen year."
     },
     "attendance": {
       "title": "Attendance by member",
-      "help": "How many practices each member came to during the season, and the share of the season's practices."
+      "help": "How many practices each member came to during the year, and the share of the year's practices."
     },
     "trend": {
       "title": "Attendance over time",
-      "help": "How many came to each practice of the season, and the average month by month."
+      "help": "How many came to each practice of the year, and the average month by month."
     },
     "reliability": {
       "title": "Reliability of the answers",
@@ -511,7 +511,7 @@
     },
     "newcomers": {
       "title": "Newcomers",
-      "help": "People who came for the first time during the season: how often did they come back?"
+      "help": "People who came for the first time during the year: how often did they come back?"
     },
     "notCercle": {
       "title": "Not yet registered with the Cercle",
@@ -531,11 +531,11 @@
     },
     "musicians": {
       "title": "Musicians' attendance",
-      "help": "The rehearsals of the musicians this season, and the musicians at the presentations."
+      "help": "The rehearsals of the musicians this year, and the musicians at the presentations."
     },
     "presentations": {
       "title": "Presentations attendance",
-      "help": "Who took part in the presentations of the season."
+      "help": "Who took part in the presentations of the year."
     },
     "sum": {
       "events": "events",
@@ -623,6 +623,7 @@
       "yes": "Yes",
       "no": "No",
       "canalla": "Canalla"
-    }
+    },
+    "year": "Year"
   }
 }

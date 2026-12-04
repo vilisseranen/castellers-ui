@@ -390,15 +390,15 @@
     "nothing": "No hi ha res a mostrar.",
     "tohu": {
       "title": "Assajos a la TOHU",
-      "help": "Quantes persones vénen als assajos a la TOHU i qui hi ve, per a la temporada triada."
+      "help": "Quantes persones vénen als assajos a la TOHU i qui hi ve, per a l'any triat."
     },
     "attendance": {
       "title": "Assistència per membre",
-      "help": "A quants assajos ha vingut cadascú durant la temporada, i quina part dels assajos de la temporada representa."
+      "help": "A quants assajos ha vingut cadascú durant l'any, i quina part dels assajos de l'any representa."
     },
     "trend": {
       "title": "Evolució de l'assistència",
-      "help": "Quants van venir a cada assaig de la temporada, i la mitjana mes a mes."
+      "help": "Quants van venir a cada assaig de l'any, i la mitjana mes a mes."
     },
     "reliability": {
       "title": "Fiabilitat de les respostes",
@@ -410,7 +410,7 @@
     },
     "newcomers": {
       "title": "Recorregut dels nous",
-      "help": "Les persones que van venir per primera vegada durant la temporada: quantes vegades han tornat?"
+      "help": "Les persones que van venir per primera vegada durant l'any: quantes vegades han tornat?"
     },
     "notCercle": {
       "title": "Encara no inscrits al Cercle",
@@ -430,11 +430,11 @@
     },
     "musicians": {
       "title": "Assistència dels músics",
-      "help": "Els assajos dels músics de la temporada, i els músics presents a les actuacions."
+      "help": "Els assajos dels músics de l'any, i els músics presents a les actuacions."
     },
     "presentations": {
       "title": "Assistència a les actuacions",
-      "help": "Qui ha participat a les actuacions de la temporada."
+      "help": "Qui ha participat a les actuacions de l'any."
     },
     "sum": {
       "events": "esdeveniments",
@@ -522,6 +522,7 @@
       "yes": "Sí",
       "no": "No",
       "canalla": "Canalla"
-    }
+    },
+    "year": "Any"
   }
 }

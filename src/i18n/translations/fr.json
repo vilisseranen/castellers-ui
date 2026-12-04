@@ -492,15 +492,15 @@
     "nothing": "Rien à afficher.",
     "tohu": {
       "title": "Pratiques à la TOHU",
-      "help": "Combien de personnes viennent aux pratiques à la TOHU et qui vient, pour la saison choisie."
+      "help": "Combien de personnes viennent aux pratiques à la TOHU et qui vient, pour l'année choisie."
     },
     "attendance": {
       "title": "Assiduité par membre",
-      "help": "Le nombre de pratiques où chacun est venu pendant la saison, et la part des pratiques de la saison que ça représente."
+      "help": "Le nombre de pratiques où chacun est venu pendant l'année, et la part des pratiques de l'année que ça représente."
     },
     "trend": {
       "title": "Évolution de la fréquentation",
-      "help": "Le nombre de présents à chaque pratique de la saison, et la moyenne mois par mois."
+      "help": "Le nombre de présents à chaque pratique de l'année, et la moyenne mois par mois."
     },
     "reliability": {
       "title": "Fiabilité des réponses",
@@ -512,7 +512,7 @@
     },
     "newcomers": {
       "title": "Parcours des nouveaux",
-      "help": "Les personnes venues pour la première fois pendant la saison : combien de fois sont-elles revenues ?"
+      "help": "Les personnes venues pour la première fois pendant l'année : combien de fois sont-elles revenues ?"
     },
     "notCercle": {
       "title": "Pas encore inscrits au Cercle",
@@ -532,11 +532,11 @@
     },
     "musicians": {
       "title": "Présence des musiciens",
-      "help": "Les répétitions des musiciens de la saison, et les musiciens présents aux actuacions."
+      "help": "Les répétitions des musiciens de l'année, et les musiciens présents aux actuacions."
     },
     "presentations": {
       "title": "Présences aux actuacions",
-      "help": "Qui a participé aux actuacions de la saison."
+      "help": "Qui a participé aux actuacions de l'année."
     },
     "sum": {
       "events": "évènements",
@@ -624,6 +624,7 @@
       "yes": "Oui",
       "no": "Non",
       "canalla": "Canalla"
-    }
+    },
+    "year": "Année"
   }
 }
