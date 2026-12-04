@@ -126,7 +126,7 @@
               <thead>
                 <tr>
                   <th v-for="col in table.columns" :key="col.key">
-                    {{ $t("reports.col." + col.key) }}
+                    {{ col.label || $t("reports.col." + col.key) }}
                   </th>
                 </tr>
               </thead>
