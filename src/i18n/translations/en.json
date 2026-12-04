@@ -562,7 +562,10 @@
       "withShirt": "with a shirt",
       "withoutShirt": "without a shirt",
       "musicians": "musicians",
-      "years": "years"
+      "years": "years",
+      "participations": "participations",
+      "rate": "participation rate",
+      "assumed": "from the answers"
     },
     "tables": {
       "members": "Members",
@@ -576,7 +579,8 @@
       "musiciansAtPresentations": "Musicians at the presentations",
       "presentations": "Presentations",
       "years": "By year",
-      "membersByYear": "Participation by member"
+      "membersByYear": "Participation by member",
+      "events": "Events"
     },
     "col": {
       "member": "Member",
@@ -614,7 +618,10 @@
       "year": "Year",
       "max": "Most",
       "people": "People",
-      "total": "Total"
+      "total": "Total",
+      "events": "Events",
+      "came": "Came",
+      "type": "Type"
     },
     "notes": {
       "reliability": "\"Reliability\": the share of \"yes\" where the person really came.",
@@ -625,7 +632,10 @@
       "noDues": "No collection for this season.",
       "dues": "\"Not paid\" counts the active members (without canalla and guests) who neither paid nor were exempted.",
       "unpaidAttendees": "Active members, without canalla and guests. Remind them tactfully: sending stays manual.",
-      "tohu": "A practice is at the TOHU when its location or its name contains \"TOHU\". When presence was not taken, those who answered \"yes\" are counted."
+      "tohu": "A practice is at the TOHU when its location or its name contains \"TOHU\". When presence was not taken, those who answered \"yes\" are counted.",
+      "chooseMember": "Choose a member.",
+      "neverCame": "This member has not come to any event yet.",
+      "memberYear": "Only past events since their first visit are counted, without cancelled events. The rehearsals of the musicians count only for musicians. When presence was not taken, their “yes” answer is counted."
     },
     "tags": {
       "answers": "From the answers",
@@ -637,6 +647,26 @@
     "presentationsByYear": {
       "title": "Presentations year by year",
       "help": "Since Amunt started: how many presentations each year, how many people took part, and how many each member took part in, year by year."
+    },
+    "memberYear": {
+      "title": "Participation of a member",
+      "help": "For a member and a year, how many events they came to each month, compared with how many events there were that month."
+    },
+    "member": "Member",
+    "chooseMember": "Choose a member…",
+    "kind": "Events",
+    "kinds": {
+      "all": "All events",
+      "practice": "Practices",
+      "presentation": "Actuacions",
+      "tohu": "Practices at the TOHU"
+    },
+    "chart": {
+      "title": "Month by month",
+      "events": "Events",
+      "came": "Participations",
+      "assumed": "From the answers (presence not taken)",
+      "firstVisit": "First visit: {date}. The months before are hatched and not counted."
     }
   }
 }

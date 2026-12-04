@@ -563,7 +563,10 @@
       "withShirt": "avec chemise",
       "withoutShirt": "sans chemise",
       "musicians": "musiciens",
-      "years": "années"
+      "years": "années",
+      "participations": "participations",
+      "rate": "taux de participation",
+      "assumed": "d'après les réponses"
     },
     "tables": {
       "members": "Membres",
@@ -577,7 +580,8 @@
       "musiciansAtPresentations": "Musiciens aux actuacions",
       "presentations": "Actuacions",
       "years": "Par année",
-      "membersByYear": "Participation par membre"
+      "membersByYear": "Participation par membre",
+      "events": "Évènements"
     },
     "col": {
       "member": "Membre",
@@ -615,7 +619,10 @@
       "year": "Année",
       "max": "Maximum",
       "people": "Personnes",
-      "total": "Total"
+      "total": "Total",
+      "events": "Évènements",
+      "came": "Venu",
+      "type": "Type"
     },
     "notes": {
       "reliability": "« Fiabilité » : la part des « oui » où la personne est vraiment venue.",
@@ -626,7 +633,10 @@
       "noDues": "Aucune collecte pour cette saison.",
       "dues": "« Pas payé » compte les membres actifs (sans canalla ni invités) qui n'ont ni payé ni été exemptés.",
       "unpaidAttendees": "Membres actifs, sans canalla ni invités. À relancer avec tact : l'envoi reste manuel.",
-      "tohu": "Une pratique est à la TOHU quand son lieu ou son nom contient « TOHU ». Si les présences n'ont pas été notées, on compte ceux qui avaient répondu « oui »."
+      "tohu": "Une pratique est à la TOHU quand son lieu ou son nom contient « TOHU ». Si les présences n'ont pas été notées, on compte ceux qui avaient répondu « oui ».",
+      "chooseMember": "Choisissez un membre.",
+      "neverCame": "Ce membre n'est encore venu à aucun évènement.",
+      "memberYear": "On ne compte que les évènements passés depuis sa première venue, sans les évènements annulés. Les répétitions des musiciens comptent seulement pour les musiciens. Si les présences n'ont pas été notées, on compte sa réponse « oui »."
     },
     "tags": {
       "answers": "D'après les réponses",
@@ -638,6 +648,26 @@
     "presentationsByYear": {
       "title": "Actuacions année par année",
       "help": "Depuis le début d'Amunt : le nombre d'actuacions chaque année, combien de personnes y ont participé, et à combien chacun a participé, année par année."
+    },
+    "memberYear": {
+      "title": "Participation d'un membre",
+      "help": "Pour un membre et une année, le nombre d'évènements où il est venu chaque mois, comparé au nombre d'évènements du mois."
+    },
+    "member": "Membre",
+    "chooseMember": "Choisir un membre…",
+    "kind": "Évènements",
+    "kinds": {
+      "all": "Tous les évènements",
+      "practice": "Pratiques",
+      "presentation": "Actuacions",
+      "tohu": "Pratiques à la TOHU"
+    },
+    "chart": {
+      "title": "Mois par mois",
+      "events": "Évènements",
+      "came": "Participations",
+      "assumed": "D'après les réponses (présences pas notées)",
+      "firstVisit": "Première venue : {date}. Les mois d'avant sont hachurés et ne comptent pas."
     }
   }
 }

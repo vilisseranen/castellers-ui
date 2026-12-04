@@ -6,6 +6,9 @@
 //   (title: reports.tables.<key>, header: reports.col.<column key>)
 //   kind is one of member, date, number, percent, bar, text, tags.
 // - note: optional translation key shown above the tables.
+// - chart: optional { months: [{ month, events, came, assumed, state }], max,
+//   firstVisit }, the monthly chart of the report of a member.
+// A report with member: true also gets { member, kind } as third argument.
 //
 // Who came to an event: the members marked present; when nobody was marked
 // present, the members who answered "yes" are assumed to have come.
@@ -264,6 +267,130 @@ function trend(ctx, year) {
         key: "practices",
         columns: EVENT_COLUMNS,
         rows: eventRows(ctx, practices),
+      },
+    ],
+  };
+}
+
+// Month of a date in Montreal time, as "YYYY-MM".
+function monthOf(unixSeconds) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: ZONE,
+    year: "numeric",
+    month: "2-digit",
+  }).format(new Date(unixSeconds * 1000));
+}
+
+const byMemberName = (a, b) =>
+  (a.firstName + " " + a.lastName).localeCompare(
+    b.firstName + " " + b.lastName
+  );
+
+// The members who can be chosen in the report of a member: those who came
+// at least once, with a name left (not purged), sorted by name.
+export function memberChoices(ctx) {
+  return Object.keys(ctx.visits)
+    .map((u) => ctx.membersByUuid[u])
+    .filter((m) => m && m.status !== "purged" && m.firstName)
+    .sort(byMemberName);
+}
+
+// Kinds of events of the report of a member.
+export const MEMBER_YEAR_KINDS = ["all", "practice", "presentation", "tohu"];
+
+// 2b. One member, month by month: how many events they came to, out of how
+// many events there were. Only the events since their first visit are
+// counted, so a newcomer does not look absent. The rehearsals of the
+// musicians are counted only for a musician.
+function memberYear(ctx, year, options = {}) {
+  const m = options.member && ctx.membersByUuid[options.member];
+  if (!m)
+    return { note: "reports.notes.chooseMember", summary: [], tables: [] };
+  const kind = options.kind || "all";
+  const visits = ctx.visits[m.uuid] || [];
+  if (visits.length === 0)
+    return { note: "reports.notes.neverCame", summary: [], tables: [] };
+  const first = Math.min(...visits.map((e) => e.startDate));
+  const firstMonth = monthOf(first);
+
+  const keep = (e) => {
+    if (!inYear(year)(e) || e.startDate < first) return false;
+    if (kind === "practice") return e.type === "practice";
+    if (kind === "presentation") return e.type === "presentation";
+    if (kind === "tohu") return e.type === "practice" && isTohu(e);
+    return e.type !== "music" || m.musician === 1;
+  };
+  const events = ctx.events.filter(keep);
+  const cameTo = (e) => ctx.came[e.uuid].has(m.uuid);
+  const assumed = (e) => cameTo(e) && !ctx.presenceTaken[e.uuid];
+
+  const nowMonth = monthOf(ctx.now);
+  const months = [];
+  for (let i = 1; i <= 12; i++) {
+    const key = year + "-" + String(i).padStart(2, "0");
+    const inMonth = events.filter((e) => monthOf(e.startDate) === key);
+    const came = inMonth.filter(cameTo);
+    months.push({
+      month: key,
+      events: inMonth.length,
+      came: came.length,
+      assumed: came.filter(assumed).length,
+      state: key < firstMonth ? "before" : key > nowMonth ? "future" : "",
+    });
+  }
+  const came = events.filter(cameTo);
+  const assumedCount = came.filter(assumed).length;
+
+  const summary = [
+    { key: "participations", value: came.length },
+    { key: "events", value: events.length },
+    { key: "rate", value: percent(came.length, events.length) + " %" },
+  ];
+  if (assumedCount > 0) summary.push({ key: "assumed", value: assumedCount });
+
+  return {
+    note: "reports.notes.memberYear",
+    summary,
+    chart: {
+      months,
+      max: Math.max(1, ...months.map((x) => x.events)),
+      firstVisit: yearOf(first) === year ? first : null,
+    },
+    tables: [
+      {
+        key: "months",
+        columns: [
+          { key: "month", kind: "month" },
+          { key: "events", kind: "number" },
+          { key: "came", kind: "number" },
+          { key: "percent", kind: "percent" },
+        ],
+        rows: months
+          .filter((x) => x.events > 0)
+          .map((x) => ({
+            month: x.month,
+            events: x.events,
+            came: x.came,
+            percent: percent(x.came, x.events),
+          })),
+      },
+      {
+        key: "events",
+        columns: [
+          { key: "date", kind: "date" },
+          { key: "event", kind: "text" },
+          { key: "type", kind: "eventType" },
+          { key: "came", kind: "tags" },
+        ],
+        rows: events
+          .slice()
+          .reverse()
+          .map((e) => ({
+            date: e.startDate,
+            event: e.name,
+            type: e.type,
+            came: !cameTo(e) ? "no" : assumed(e) ? "answers" : "yes",
+          })),
       },
     ],
   };
@@ -817,6 +944,7 @@ export const REPORTS = [
   { id: "tohu", period: "year", compute: tohu },
   { id: "attendance", period: "year", compute: attendance },
   { id: "trend", period: "year", compute: trend },
+  { id: "memberYear", period: "year", member: true, compute: memberYear },
   { id: "reliability", period: "year", compute: reliability },
   { id: "dropping", period: null, compute: dropping },
   { id: "newcomers", period: "year", compute: newcomers },

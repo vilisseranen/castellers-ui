@@ -19,6 +19,30 @@
           </select>
         </div>
       </div>
+      <div class="control" v-if="report && report.member && ctx">
+        <div class="select">
+          <select v-model="kind" :aria-label="$t('reports.kind')">
+            <option v-for="k in kinds" :key="k" :value="k">
+              {{ $t("reports.kinds." + k) }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div
+        class="control is-expanded report-member"
+        v-if="report && report.member && ctx"
+      >
+        <Multiselect
+          v-model="member"
+          mode="single"
+          :options="memberOptions"
+          :searchable="true"
+          :canClear="true"
+          :placeholder="$t('reports.chooseMember')"
+          :noResultsText="$t('reports.nothing')"
+          :aria-label="$t('reports.member')"
+        ></Multiselect>
+      </div>
       <div class="control" v-if="report && report.period === 'season' && ctx">
         <div class="select">
           <select v-model.number="season" :aria-label="$t('dues.season')">
@@ -111,6 +135,68 @@
           </div>
         </div>
 
+        <div v-if="result.chart" class="mt-4">
+          <p class="has-text-weight-bold mb-2">
+            {{ $t("reports.chart.title") }}
+          </p>
+          <div class="report-chart" role="img" :aria-label="chartLabel">
+            <div
+              v-for="m in result.chart.months"
+              :key="m.month"
+              class="report-chart-month"
+              :class="m.state ? 'is-' + m.state : ''"
+            >
+              <span class="report-chart-count">
+                <template v-if="m.events > 0"
+                  ><b>{{ m.came }}</b
+                  ><br />/{{ m.events }}</template
+                >
+              </span>
+              <div class="report-chart-area">
+                <span
+                  class="report-chart-events"
+                  :style="{ height: chartHeight(m.events) }"
+                ></span>
+                <span
+                  class="report-chart-came"
+                  :style="{ height: chartHeight(m.came - m.assumed) }"
+                ></span>
+                <span
+                  class="report-chart-assumed"
+                  :style="{
+                    height: chartHeight(m.assumed),
+                    bottom: chartHeight(m.came - m.assumed),
+                  }"
+                ></span>
+              </div>
+              <span class="report-chart-label">{{
+                monthInitial(m.month)
+              }}</span>
+            </div>
+          </div>
+          <div class="report-legend is-size-7">
+            <span
+              ><i class="report-swatch is-events"></i
+              >{{ $t("reports.chart.events") }}</span
+            >
+            <span
+              ><i class="report-swatch is-came"></i
+              >{{ $t("reports.chart.came") }}</span
+            >
+            <span
+              ><i class="report-swatch is-assumed"></i
+              >{{ $t("reports.chart.assumed") }}</span
+            >
+          </div>
+          <p v-if="result.chart.firstVisit" class="help">
+            {{
+              $t("reports.chart.firstVisit", {
+                date: formatDate(result.chart.firstVisit),
+              })
+            }}
+          </p>
+        </div>
+
         <div v-for="table in result.tables" :key="table.key" class="mt-4">
           <p class="has-text-weight-bold mb-2">
             {{ $t("reports.tables." + table.key) }}
@@ -186,6 +272,9 @@
                         >{{ $t("reports.tags." + tag) }}</span
                       >
                     </template>
+                    <template v-else-if="col.kind === 'eventType'">
+                      {{ $t("events." + row[col.key] + "Type") }}
+                    </template>
                     <template v-else-if="col.kind === 'duesKind'">
                       {{ $t("dues.kindsShort." + row[col.key]) }}
                     </template>
@@ -212,11 +301,21 @@
 <script>
 import { mapGetters } from "vuex";
 import api from "../api/castellers";
-import { REPORTS, prepare, seasonOf, yearOf } from "../api/reports";
+import Multiselect from "@vueform/multiselect";
+import "@vueform/multiselect/themes/default.css";
+import {
+  REPORTS,
+  MEMBER_YEAR_KINDS,
+  memberChoices,
+  prepare,
+  seasonOf,
+  yearOf,
+} from "../api/reports";
 
 const STORAGE_KEY = "amunt.reports.selected";
 
 export default {
+  components: { Multiselect },
   data() {
     let selected = "tohu";
     try {
@@ -232,6 +331,9 @@ export default {
       loadingYears: true,
       years: [],
       ctx: null,
+      member: null,
+      kind: "all",
+      kinds: MEMBER_YEAR_KINDS,
     };
   },
   computed: {
@@ -246,8 +348,29 @@ export default {
       if (!this.ctx || !this.report) return { summary: [], tables: [] };
       return this.report.compute(
         this.ctx,
-        this.report.period === "year" ? this.year : this.season
+        this.report.period === "year" ? this.year : this.season,
+        { member: this.member, kind: this.kind }
       );
+    },
+    memberOptions() {
+      if (!this.ctx) return [];
+      return memberChoices(this.ctx).map((m) => ({
+        value: m.uuid,
+        label:
+          m.firstName +
+          " " +
+          m.lastName +
+          (m.status === "deleted"
+            ? " (" + this.$t("members.deletedStatus") + ")"
+            : ""),
+      }));
+    },
+    chartLabel() {
+      if (!this.result.chart) return "";
+      return this.result.chart.months
+        .filter((m) => m.events > 0)
+        .map((m) => this.formatMonth(m.month) + " : " + m.came + "/" + m.events)
+        .join(", ");
     },
     openYear() {
       return this.years.length > 0 ? this.years[0].year : null;
@@ -311,6 +434,17 @@ export default {
         { timeZone: "UTC", month: "long", year: "numeric" }
       );
     },
+    monthInitial(key) {
+      const [year, month] = key.split("-").map(Number);
+      return new Date(Date.UTC(year, month - 1, 15)).toLocaleDateString(
+        this.locale(),
+        { timeZone: "UTC", month: "narrow" }
+      );
+    },
+    chartHeight(value) {
+      const max = this.result.chart ? this.result.chart.max : 1;
+      return Math.round((100 * Math.max(0, value)) / max) + "%";
+    },
     barWidth(cell) {
       return cell.max > 0
         ? Math.round((100 * cell.value) / cell.max) + "%"
@@ -365,5 +499,100 @@ export default {
   position: relative;
   padding-left: 0.25rem;
   font-weight: 600;
+}
+.report-member {
+  min-width: 14rem;
+}
+.report-chart {
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+}
+.report-chart-month {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.report-chart-count {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  text-align: center;
+  height: 1.6rem;
+}
+.report-chart-area {
+  position: relative;
+  width: 100%;
+  max-width: 2.5rem;
+  height: 7rem;
+  border-bottom: 1px solid #dbdbdb;
+}
+.report-chart-area > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.report-chart-events {
+  background: #ededed;
+}
+.report-chart-came {
+  background: hsl(171, 100%, 41%);
+  left: 20% !important;
+  right: 20% !important;
+}
+.report-chart-assumed {
+  left: 20% !important;
+  right: 20% !important;
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(171, 100%, 41%) 0 3px,
+    hsla(171, 100%, 41%, 0.25) 3px 6px
+  );
+}
+.report-chart-label {
+  font-size: 0.7rem;
+  color: #7a7a7a;
+  text-transform: uppercase;
+}
+.report-chart-month.is-before .report-chart-area {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    #f5f5f5 4px 8px
+  );
+}
+.report-chart-month.is-before .report-chart-label,
+.report-chart-month.is-future .report-chart-label {
+  color: #dbdbdb;
+}
+.report-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+.report-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: -0.1rem;
+}
+.report-swatch.is-events {
+  background: #ededed;
+}
+.report-swatch.is-came {
+  background: hsl(171, 100%, 41%);
+}
+.report-swatch.is-assumed {
+  background: repeating-linear-gradient(
+    45deg,
+    hsl(171, 100%, 41%) 0 2px,
+    hsla(171, 100%, 41%, 0.25) 2px 4px
+  );
 }
 </style>
