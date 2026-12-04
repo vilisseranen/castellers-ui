@@ -458,7 +458,8 @@
       "activeMembers": "membres actius",
       "withShirt": "amb camisa",
       "withoutShirt": "sense camisa",
-      "musicians": "músics"
+      "musicians": "músics",
+      "years": "anys"
     },
     "tables": {
       "members": "Membres",
@@ -470,7 +471,9 @@
       "musicians": "Músics",
       "rehearsals": "Assajos dels músics",
       "musiciansAtPresentations": "Músics a les actuacions",
-      "presentations": "Actuacions"
+      "presentations": "Actuacions",
+      "years": "Per any",
+      "membersByYear": "Participació per membre"
     },
     "col": {
       "member": "Membre",
@@ -504,7 +507,11 @@
       "memberType": "Tipus",
       "rehearsals": "Assajos dels músics",
       "presentations": "Actuacions",
-      "musicians": "Músics"
+      "musicians": "Músics",
+      "year": "Any",
+      "max": "Màxim",
+      "people": "Persones",
+      "total": "Total"
     },
     "notes": {
       "reliability": "«Fiabilitat»: la part dels «sí» en què la persona va venir de debò.",
@@ -523,6 +530,10 @@
       "no": "No",
       "canalla": "Canalla"
     },
-    "year": "Any"
+    "year": "Any",
+    "presentationsByYear": {
+      "title": "Actuacions any per any",
+      "help": "Des de l'inici d'Amunt: quantes actuacions cada any, quantes persones hi han participat, i a quantes ha participat cadascú, any per any."
+    }
   }
 }

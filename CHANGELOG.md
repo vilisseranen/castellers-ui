@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.25.0] - 2026-12-04
+
+### Added
+
+- Report "Actuacions année par année": since Amunt started, for every calendar year, how many presentations, the average and the most present, and how many different people took part; then, for every member, how many presentations they took part in each year, with a total.
+
 ## [1.24.0] - 2026-12-03
 
 ### Changed

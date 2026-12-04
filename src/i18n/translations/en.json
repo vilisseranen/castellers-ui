@@ -559,7 +559,8 @@
       "activeMembers": "active members",
       "withShirt": "with a shirt",
       "withoutShirt": "without a shirt",
-      "musicians": "musicians"
+      "musicians": "musicians",
+      "years": "years"
     },
     "tables": {
       "members": "Members",
@@ -571,7 +572,9 @@
       "musicians": "Musicians",
       "rehearsals": "Rehearsals",
       "musiciansAtPresentations": "Musicians at the presentations",
-      "presentations": "Presentations"
+      "presentations": "Presentations",
+      "years": "By year",
+      "membersByYear": "Participation by member"
     },
     "col": {
       "member": "Member",
@@ -605,7 +608,11 @@
       "memberType": "Type",
       "rehearsals": "Rehearsals",
       "presentations": "Presentations",
-      "musicians": "Musicians"
+      "musicians": "Musicians",
+      "year": "Year",
+      "max": "Most",
+      "people": "People",
+      "total": "Total"
     },
     "notes": {
       "reliability": "\"Reliability\": the share of \"yes\" where the person really came.",
@@ -624,6 +631,10 @@
       "no": "No",
       "canalla": "Canalla"
     },
-    "year": "Year"
+    "year": "Year",
+    "presentationsByYear": {
+      "title": "Presentations year by year",
+      "help": "Since Amunt started: how many presentations each year, how many people took part, and how many each member took part in, year by year."
+    }
   }
 }

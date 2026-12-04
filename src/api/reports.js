@@ -702,6 +702,92 @@ function presentations(ctx, year) {
   };
 }
 
+// 11b. The presentations year by year, since the start of Amunt: how many
+// there were, how many came, and how many each member took part in.
+function presentationsByYear(ctx) {
+  const events = ctx.events.filter((e) => e.type === "presentation");
+  const years = [...new Set(events.map((e) => yearOf(e.startDate)))].sort(
+    (a, b) => b - a
+  );
+  const perYear = {};
+  for (const y of years) perYear[y] = events.filter(inYear(y));
+
+  const maxPeople = Math.max(
+    0,
+    ...years.map(
+      (y) => new Set(perYear[y].flatMap((e) => [...ctx.came[e.uuid]])).size
+    )
+  );
+  const yearRows = years.map((y) => {
+    const sizes = perYear[y].map((e) => ctx.came[e.uuid].size);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    const people = new Set(perYear[y].flatMap((e) => [...ctx.came[e.uuid]]))
+      .size;
+    return {
+      year: String(y),
+      presentations: perYear[y].length,
+      average: sizes.length ? Math.round((10 * total) / sizes.length) / 10 : 0,
+      max: Math.max(0, ...sizes),
+      people: { value: people, max: maxPeople },
+    };
+  });
+
+  const counts = {};
+  for (const y of years) {
+    for (const e of perYear[y]) {
+      for (const u of ctx.came[e.uuid]) {
+        counts[u] = counts[u] || { total: 0 };
+        counts[u][y] = (counts[u][y] || 0) + 1;
+        counts[u].total++;
+      }
+    }
+  }
+  const memberRows = Object.keys(counts)
+    .map((u) => {
+      const row = {
+        member: memberCell(ctx.membersByUuid[u]),
+        total: counts[u].total,
+      };
+      for (const y of years) row["y" + y] = counts[u][y] || "";
+      return row;
+    })
+    .sort((a, b) => b.total - a.total || byName(a, b));
+
+  return {
+    summary: [
+      { key: "events", value: events.length },
+      { key: "years", value: years.length },
+      { key: "people", value: Object.keys(counts).length },
+    ],
+    tables: [
+      {
+        key: "years",
+        columns: [
+          { key: "year", kind: "text" },
+          { key: "presentations", kind: "number" },
+          { key: "average", kind: "number" },
+          { key: "max", kind: "number" },
+          { key: "people", kind: "bar" },
+        ],
+        rows: yearRows,
+      },
+      {
+        key: "membersByYear",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "total", kind: "number" },
+          ...years.map((y) => ({
+            key: "y" + y,
+            kind: "number",
+            label: String(y),
+          })),
+        ],
+        rows: memberRows,
+      },
+    ],
+  };
+}
+
 // 12. Practices at the TOHU: how many come, and who.
 function tohu(ctx, year) {
   const practices = ctx.events.filter(
@@ -740,4 +826,5 @@ export const REPORTS = [
   { id: "shirts", period: null, compute: shirts },
   { id: "musicians", period: "year", compute: musicians },
   { id: "presentations", period: "year", compute: presentations },
+  { id: "presentationsByYear", period: null, compute: presentationsByYear },
 ];

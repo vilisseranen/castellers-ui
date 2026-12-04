@@ -560,7 +560,8 @@
       "activeMembers": "membres actifs",
       "withShirt": "avec chemise",
       "withoutShirt": "sans chemise",
-      "musicians": "musiciens"
+      "musicians": "musiciens",
+      "years": "années"
     },
     "tables": {
       "members": "Membres",
@@ -572,7 +573,9 @@
       "musicians": "Musiciens",
       "rehearsals": "Répétitions",
       "musiciansAtPresentations": "Musiciens aux actuacions",
-      "presentations": "Actuacions"
+      "presentations": "Actuacions",
+      "years": "Par année",
+      "membersByYear": "Participation par membre"
     },
     "col": {
       "member": "Membre",
@@ -606,7 +609,11 @@
       "memberType": "Type",
       "rehearsals": "Répétitions",
       "presentations": "Actuacions",
-      "musicians": "Musiciens"
+      "musicians": "Musiciens",
+      "year": "Année",
+      "max": "Maximum",
+      "people": "Personnes",
+      "total": "Total"
     },
     "notes": {
       "reliability": "« Fiabilité » : la part des « oui » où la personne est vraiment venue.",
@@ -625,6 +632,10 @@
       "no": "Non",
       "canalla": "Canalla"
     },
-    "year": "Année"
+    "year": "Année",
+    "presentationsByYear": {
+      "title": "Actuacions année par année",
+      "help": "Depuis le début d'Amunt : le nombre d'actuacions chaque année, combien de personnes y ont participé, et à combien chacun a participé, année par année."
+    }
   }
 }
