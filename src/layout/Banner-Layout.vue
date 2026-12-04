@@ -124,6 +124,18 @@
           </span>
           <span> Castells </span>
         </router-link>
+        <router-link
+          :to="{ name: 'Reports' }"
+          v-if="this.type === 'admin'"
+          class="navbar-item"
+        >
+          <span class="icon">
+            <i class="fa fa-chart-column"></i>
+          </span>
+          <span>
+            {{ $t("routes.reports") }}
+          </span>
+        </router-link>
       </div>
       <div class="navbar-end">
         <div class="navbar-item">

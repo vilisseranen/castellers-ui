@@ -322,6 +322,9 @@ export default {
   async getDuesAttendance() {
     return apiCall("GET", `/dues/attendance`, {}, null);
   },
+  async getLastPracticesReport() {
+    return apiCall("GET", `/reports/last-practices`, {}, null);
+  },
   async getDuesLog(filters) {
     const queryParams = [];
     ["member", "collection", "actor", "season", "limit", "offset"].forEach(

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.22.0] - 2026-12-03
+
+A new "Rapports" section, for admins only. Needs API 0.38.0.
+
+### Added
+
+- "Rapports" in the menu, visible to admins only (other members who open `/reports` are sent back to the events).
+- A first report, "Présences à la dernière pratique de l'année": for every year since Amunt started, the last practice of the year, how many came and who. When nobody was marked present that day, the members who said they would come are listed instead, with a "D'après les réponses" tag. Former members are listed too ("Ancien membre" once their data is erased). The most recent year is open; the others open with a tap.
+
 ## [1.21.0] - 2026-11-27
 
 Members inactive for too long are deleted automatically, after a notice: the admins see who and can keep them. Needs API 0.37.0.
