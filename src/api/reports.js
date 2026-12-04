@@ -26,6 +26,17 @@ export function seasonOf(unixSeconds) {
   return month >= 10 ? year : year - 1;
 }
 
+// Calendar year of a date, in Montreal time: the periods of the attendance
+// reports. The dues reports keep the seasons of the Cercle.
+export function yearOf(unixSeconds) {
+  return Number(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: ZONE,
+      year: "numeric",
+    }).format(new Date(unixSeconds * 1000))
+  );
+}
+
 function normalize(text) {
   return (text || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
@@ -79,6 +90,10 @@ export function prepare(data, now = Date.now() / 1000) {
   );
   const current = seasonOf(now);
   if (!seasons.includes(current)) seasons.unshift(current);
+  const years = [...new Set(events.map((e) => yearOf(e.startDate)))].sort(
+    (a, b) => b - a
+  );
+  if (!years.includes(yearOf(now))) years.unshift(yearOf(now));
 
   return {
     now,
@@ -91,10 +106,12 @@ export function prepare(data, now = Date.now() / 1000) {
     dues,
     collections: data.duesCollections || [],
     seasons,
+    years,
   };
 }
 
 const inSeason = (season) => (e) => seasonOf(e.startDate) === season;
+const inYear = (year) => (e) => yearOf(e.startDate) === year;
 const isFormer = (m) => m.status === "deleted" || m.status === "purged";
 const paysDues = (m) => m.type === "member" || m.type === "admin";
 const percent = (part, total) =>
@@ -187,9 +204,9 @@ const EVENT_COLUMNS = [
 ];
 
 // 1. Attendance of each member at the practices of the season.
-function attendance(ctx, season) {
+function attendance(ctx, year) {
   const practices = ctx.events.filter(
-    (e) => e.type === "practice" && inSeason(season)(e)
+    (e) => e.type === "practice" && inYear(year)(e)
   );
   return {
     summary: eventSummary(ctx, practices),
@@ -204,9 +221,9 @@ function attendance(ctx, season) {
 }
 
 // 2. How many came to each practice, month by month.
-function trend(ctx, season) {
+function trend(ctx, year) {
   const practices = ctx.events.filter(
-    (e) => e.type === "practice" && inSeason(season)(e)
+    (e) => e.type === "practice" && inYear(year)(e)
   );
   const months = {};
   for (const e of practices) {
@@ -253,9 +270,9 @@ function trend(ctx, season) {
 }
 
 // 3. Did those who said "yes" come? Only events where presence was taken.
-function reliability(ctx, season) {
+function reliability(ctx, year) {
   const events = ctx.events.filter(
-    (e) => inSeason(season)(e) && ctx.presenceTaken[e.uuid]
+    (e) => inYear(year)(e) && ctx.presenceTaken[e.uuid]
   );
   const per = {};
   let yesCame = 0,
@@ -366,15 +383,15 @@ function dropping(ctx) {
   };
 }
 
-// 5. Members whose first visit was in the season: do they keep coming?
-function newcomers(ctx, season) {
+// 5. Members whose first visit was in the year: do they keep coming?
+function newcomers(ctx, year) {
   const rows = [];
   let after1 = 0,
     after3 = 0,
     after6 = 0;
   for (const [u, visits] of Object.entries(ctx.visits)) {
     const first = visits[0].startDate;
-    if (seasonOf(first) !== season) continue;
+    if (yearOf(first) !== year) continue;
     const last = visits[visits.length - 1].startDate;
     if (last - first >= 30 * DAY) after1++;
     if (last - first >= 91 * DAY) after3++;
@@ -599,12 +616,12 @@ function shirts(ctx) {
 }
 
 // 10. Rehearsals of the musicians and musicians at the presentations.
-function musicians(ctx, season) {
+function musicians(ctx, year) {
   const rehearsals = ctx.events.filter(
-    (e) => e.type === "music" && inSeason(season)(e)
+    (e) => e.type === "music" && inYear(year)(e)
   );
   const presentations = ctx.events.filter(
-    (e) => e.type === "presentation" && inSeason(season)(e)
+    (e) => e.type === "presentation" && inYear(year)(e)
   );
   const musicianUuids = new Set(
     Object.values(ctx.membersByUuid)
@@ -664,9 +681,9 @@ function musicians(ctx, season) {
 }
 
 // 11. Who took part in the presentations (actuacions).
-function presentations(ctx, season) {
+function presentations(ctx, year) {
   const events = ctx.events.filter(
-    (e) => e.type === "presentation" && inSeason(season)(e)
+    (e) => e.type === "presentation" && inYear(year)(e)
   );
   return {
     summary: eventSummary(ctx, events),
@@ -686,9 +703,9 @@ function presentations(ctx, season) {
 }
 
 // 12. Practices at the TOHU: how many come, and who.
-function tohu(ctx, season) {
+function tohu(ctx, year) {
   const practices = ctx.events.filter(
-    (e) => e.type === "practice" && inSeason(season)(e) && isTohu(e)
+    (e) => e.type === "practice" && inYear(year)(e) && isTohu(e)
   );
   return {
     note: "reports.notes.tohu",
@@ -708,18 +725,19 @@ function tohu(ctx, season) {
   };
 }
 
-// The reports, in the order of the menu. season: whether a season is chosen.
+// The reports, in the order of the menu. period: "year" (calendar year),
+// "season" (season of the Cercle, October to September) or null.
 export const REPORTS = [
-  { id: "tohu", season: true, compute: tohu },
-  { id: "attendance", season: true, compute: attendance },
-  { id: "trend", season: true, compute: trend },
-  { id: "reliability", season: true, compute: reliability },
-  { id: "dropping", season: false, compute: dropping },
-  { id: "newcomers", season: true, compute: newcomers },
-  { id: "notCercle", season: true, compute: notCercle },
-  { id: "dues", season: true, compute: duesState },
-  { id: "unpaidAttendees", season: true, compute: unpaidAttendees },
-  { id: "shirts", season: false, compute: shirts },
-  { id: "musicians", season: true, compute: musicians },
-  { id: "presentations", season: true, compute: presentations },
+  { id: "tohu", period: "year", compute: tohu },
+  { id: "attendance", period: "year", compute: attendance },
+  { id: "trend", period: "year", compute: trend },
+  { id: "reliability", period: "year", compute: reliability },
+  { id: "dropping", period: null, compute: dropping },
+  { id: "newcomers", period: "year", compute: newcomers },
+  { id: "notCercle", period: "season", compute: notCercle },
+  { id: "dues", period: "season", compute: duesState },
+  { id: "unpaidAttendees", period: "season", compute: unpaidAttendees },
+  { id: "shirts", period: null, compute: shirts },
+  { id: "musicians", period: "year", compute: musicians },
+  { id: "presentations", period: "year", compute: presentations },
 ];
