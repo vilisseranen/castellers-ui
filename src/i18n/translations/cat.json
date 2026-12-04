@@ -385,6 +385,143 @@
         "answers": "Segons les respostes",
         "none": "No hi ha res anotat"
       }
+    },
+    "choose": "Tria un informe",
+    "nothing": "No hi ha res a mostrar.",
+    "tohu": {
+      "title": "Assajos a la TOHU",
+      "help": "Quantes persones vénen als assajos a la TOHU i qui hi ve, per a la temporada triada."
+    },
+    "attendance": {
+      "title": "Assistència per membre",
+      "help": "A quants assajos ha vingut cadascú durant la temporada, i quina part dels assajos de la temporada representa."
+    },
+    "trend": {
+      "title": "Evolució de l'assistència",
+      "help": "Quants van venir a cada assaig de la temporada, i la mitjana mes a mes."
+    },
+    "reliability": {
+      "title": "Fiabilitat de les respostes",
+      "help": "Els qui van dir «sí» van venir? Només els esdeveniments on es va passar llista."
+    },
+    "dropping": {
+      "title": "Membres que es despengen",
+      "help": "Habituals que fa temps que no vénen: cal contactar-los abans que passin a pausa."
+    },
+    "newcomers": {
+      "title": "Recorregut dels nous",
+      "help": "Les persones que van venir per primera vegada durant la temporada: quantes vegades han tornat?"
+    },
+    "notCercle": {
+      "title": "Encara no inscrits al Cercle",
+      "help": "Membres que han vingut durant la temporada i no estan inscrits al Cercle culturel catalan per a aquesta temporada."
+    },
+    "dues": {
+      "title": "Estat de les quotes",
+      "help": "Per a cada recollida de la temporada: pagat, exempt i encara no pagat."
+    },
+    "unpaidAttendees": {
+      "title": "Presents que no han pagat",
+      "help": "Membres que han vingut a almenys 2 assajos de la temporada i no han pagat una recollida ja vençuda."
+    },
+    "shirts": {
+      "title": "Inventari de camises",
+      "help": "Les talles de les camises dels membres actius, i els membres actius que no en tenen."
+    },
+    "musicians": {
+      "title": "Assistència dels músics",
+      "help": "Els assajos dels músics de la temporada, i els músics presents a les actuacions."
+    },
+    "presentations": {
+      "title": "Assistència a les actuacions",
+      "help": "Qui ha participat a les actuacions de la temporada."
+    },
+    "sum": {
+      "events": "esdeveniments",
+      "average": "presents de mitjana",
+      "max": "màxim de presents",
+      "people": "persones diferents",
+      "eventsWithPresence": "esdeveniments amb llista",
+      "yesWhoCame": "dels «sí» van venir",
+      "yesAbsent": "«sí» absents",
+      "cameWithoutYes": "vinguts sense «sí»",
+      "dropping": "membres a contactar",
+      "newcomers": "nous",
+      "after1": "tornats després d'1 mes",
+      "after3": "tornats després de 3 mesos",
+      "after6": "tornats després de 6 mesos",
+      "stillComing": "encara vénen",
+      "notCercle": "no inscrits al Cercle",
+      "concerned": "membres afectats",
+      "collected": "anotat com a pagat",
+      "unpaidAttendees": "presents a recordar",
+      "activeMembers": "membres actius",
+      "withShirt": "amb camisa",
+      "withoutShirt": "sense camisa",
+      "musicians": "músics"
+    },
+    "tables": {
+      "members": "Membres",
+      "months": "Mitjana per mes",
+      "practices": "Assajos",
+      "collections": "Recollides",
+      "sizes": "Talles",
+      "withoutShirt": "Membres actius sense camisa",
+      "musicians": "Músics",
+      "rehearsals": "Assajos dels músics",
+      "musiciansAtPresentations": "Músics a les actuacions",
+      "presentations": "Actuacions"
+    },
+    "col": {
+      "member": "Membre",
+      "count": "Vingudes",
+      "percent": "Part",
+      "lastVisit": "Darrera vinguda",
+      "date": "Data",
+      "event": "Esdeveniment",
+      "source": "Font",
+      "month": "Mes",
+      "practices": "Assajos",
+      "average": "Mitjana",
+      "yesCame": "«Sí» i vingut",
+      "yesAbsent": "«Sí» i absent",
+      "cameWithoutYes": "Vingut sense «sí»",
+      "reliability": "Fiabilitat",
+      "recent": "Assajos (6 mesos)",
+      "weeks": "Setmanes d'absència",
+      "firstVisit": "Primera vinguda",
+      "visits": "Vingudes",
+      "stillComing": "Encara ve",
+      "seasonVisits": "Vingudes aquesta temporada",
+      "kind": "Recollida",
+      "amount": "Import",
+      "dueDate": "Venciment",
+      "paid": "Pagat",
+      "exempt": "Exempt",
+      "unpaid": "No pagat",
+      "collected": "Total",
+      "size": "Talla",
+      "memberType": "Tipus",
+      "rehearsals": "Assajos dels músics",
+      "presentations": "Actuacions",
+      "musicians": "Músics"
+    },
+    "notes": {
+      "reliability": "«Fiabilitat»: la part dels «sí» en què la persona va venir de debò.",
+      "dropping": "Membres actius que han vingut a almenys 3 assajos en els darrers 6 mesos, però a cap en les darreres 4 setmanes.",
+      "newcomers": "«Encara ve»: ha vingut en els darrers 60 dies. «Tornat després d'1 mes»: ha vingut almenys una vegada 1 mes o més després de la primera vinguda.",
+      "noCercle": "No hi ha cap recollida d'inscripció al Cercle per a aquesta temporada.",
+      "notCercle": "Sense la canalla ni els convidats. Es compten les vingudes a tota mena d'esdeveniments.",
+      "noDues": "No hi ha cap recollida per a aquesta temporada.",
+      "dues": "«No pagat» compta els membres actius (sense canalla ni convidats) que no han pagat ni han estat exempts.",
+      "unpaidAttendees": "Membres actius, sense canalla ni convidats. Cal recordar-ho amb tacte: l'enviament continua sent manual.",
+      "tohu": "Un assaig és a la TOHU quan el lloc o el nom conté «TOHU». Si no es va passar llista, es compten els qui havien respost «sí»."
+    },
+    "tags": {
+      "answers": "Segons les respostes",
+      "yes": "Sí",
+      "no": "No",
+      "canalla": "Canalla"
     }
   }
 }

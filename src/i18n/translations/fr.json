@@ -487,6 +487,143 @@
         "answers": "D'après les réponses",
         "none": "Rien de noté"
       }
+    },
+    "choose": "Choisir un rapport",
+    "nothing": "Rien à afficher.",
+    "tohu": {
+      "title": "Pratiques à la TOHU",
+      "help": "Combien de personnes viennent aux pratiques à la TOHU et qui vient, pour la saison choisie."
+    },
+    "attendance": {
+      "title": "Assiduité par membre",
+      "help": "Le nombre de pratiques où chacun est venu pendant la saison, et la part des pratiques de la saison que ça représente."
+    },
+    "trend": {
+      "title": "Évolution de la fréquentation",
+      "help": "Le nombre de présents à chaque pratique de la saison, et la moyenne mois par mois."
+    },
+    "reliability": {
+      "title": "Fiabilité des réponses",
+      "help": "Ceux qui ont dit « oui » sont-ils venus ? Seulement les évènements où les présences ont été notées."
+    },
+    "dropping": {
+      "title": "Membres qui décrochent",
+      "help": "Les habitués qui ne sont pas venus depuis un moment : à relancer avant qu'ils passent en pause."
+    },
+    "newcomers": {
+      "title": "Parcours des nouveaux",
+      "help": "Les personnes venues pour la première fois pendant la saison : combien de fois sont-elles revenues ?"
+    },
+    "notCercle": {
+      "title": "Pas encore inscrits au Cercle",
+      "help": "Les membres venus pendant la saison qui ne sont pas inscrits au Cercle culturel catalan pour cette saison."
+    },
+    "dues": {
+      "title": "État des cotisations",
+      "help": "Pour chaque collecte de la saison : payé, exempté et pas encore payé."
+    },
+    "unpaidAttendees": {
+      "title": "Présents qui n'ont pas payé",
+      "help": "Les membres venus à au moins 2 pratiques de la saison qui n'ont pas payé une collecte déjà échue."
+    },
+    "shirts": {
+      "title": "Inventaire des chemises",
+      "help": "Les tailles des chemises des membres actifs, et les membres actifs qui n'en ont pas."
+    },
+    "musicians": {
+      "title": "Présence des musiciens",
+      "help": "Les répétitions des musiciens de la saison, et les musiciens présents aux actuacions."
+    },
+    "presentations": {
+      "title": "Présences aux actuacions",
+      "help": "Qui a participé aux actuacions de la saison."
+    },
+    "sum": {
+      "events": "évènements",
+      "average": "présents en moyenne",
+      "max": "maximum de présents",
+      "people": "personnes différentes",
+      "eventsWithPresence": "évènements avec présences notées",
+      "yesWhoCame": "des « oui » sont venus",
+      "yesAbsent": "« oui » absents",
+      "cameWithoutYes": "venus sans répondre « oui »",
+      "dropping": "membres à relancer",
+      "newcomers": "nouveaux",
+      "after1": "revenus après 1 mois",
+      "after3": "revenus après 3 mois",
+      "after6": "revenus après 6 mois",
+      "stillComing": "viennent encore",
+      "notCercle": "pas inscrits au Cercle",
+      "concerned": "membres concernés",
+      "collected": "noté comme payé",
+      "unpaidAttendees": "présents à relancer",
+      "activeMembers": "membres actifs",
+      "withShirt": "avec chemise",
+      "withoutShirt": "sans chemise",
+      "musicians": "musiciens"
+    },
+    "tables": {
+      "members": "Membres",
+      "months": "Moyenne par mois",
+      "practices": "Pratiques",
+      "collections": "Collectes",
+      "sizes": "Tailles",
+      "withoutShirt": "Membres actifs sans chemise",
+      "musicians": "Musiciens",
+      "rehearsals": "Répétitions",
+      "musiciansAtPresentations": "Musiciens aux actuacions",
+      "presentations": "Actuacions"
+    },
+    "col": {
+      "member": "Membre",
+      "count": "Venues",
+      "percent": "Part",
+      "lastVisit": "Dernière venue",
+      "date": "Date",
+      "event": "Évènement",
+      "source": "Source",
+      "month": "Mois",
+      "practices": "Pratiques",
+      "average": "Moyenne",
+      "yesCame": "« Oui » et venu",
+      "yesAbsent": "« Oui » et absent",
+      "cameWithoutYes": "Venu sans « oui »",
+      "reliability": "Fiabilité",
+      "recent": "Pratiques (6 mois)",
+      "weeks": "Semaines d'absence",
+      "firstVisit": "Première venue",
+      "visits": "Venues",
+      "stillComing": "Vient encore",
+      "seasonVisits": "Venues cette saison",
+      "kind": "Collecte",
+      "amount": "Montant",
+      "dueDate": "Échéance",
+      "paid": "Payé",
+      "exempt": "Exempté",
+      "unpaid": "Pas payé",
+      "collected": "Total",
+      "size": "Taille",
+      "memberType": "Type",
+      "rehearsals": "Répétitions",
+      "presentations": "Actuacions",
+      "musicians": "Musiciens"
+    },
+    "notes": {
+      "reliability": "« Fiabilité » : la part des « oui » où la personne est vraiment venue.",
+      "dropping": "Membres actifs venus à au moins 3 pratiques dans les 6 derniers mois, mais à aucune depuis 4 semaines.",
+      "newcomers": "« Vient encore » : venu dans les 60 derniers jours. « Revenu après 1 mois » : venu au moins une fois 1 mois ou plus après sa première venue.",
+      "noCercle": "Aucune collecte d'inscription au Cercle pour cette saison.",
+      "notCercle": "Sans les canalla et les invités. On compte les venues à tous les types d'évènements.",
+      "noDues": "Aucune collecte pour cette saison.",
+      "dues": "« Pas payé » compte les membres actifs (sans canalla ni invités) qui n'ont ni payé ni été exemptés.",
+      "unpaidAttendees": "Membres actifs, sans canalla ni invités. À relancer avec tact : l'envoi reste manuel.",
+      "tohu": "Une pratique est à la TOHU quand son lieu ou son nom contient « TOHU ». Si les présences n'ont pas été notées, on compte ceux qui avaient répondu « oui »."
+    },
+    "tags": {
+      "answers": "D'après les réponses",
+      "yes": "Oui",
+      "no": "Non",
+      "canalla": "Canalla"
     }
   }
 }

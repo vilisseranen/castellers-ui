@@ -1,0 +1,725 @@
+// Reports of the admins, computed from the raw data of GET /reports/data.
+//
+// Every report returns { summary, tables, note }:
+// - summary: [{ key, value }] shown as tiles (label: reports.sum.<key>)
+// - tables: [{ key, columns: [{ key, kind }], rows: [{ <column key>: value }] }]
+//   (title: reports.tables.<key>, header: reports.col.<column key>)
+//   kind is one of member, date, number, percent, bar, text, tags.
+// - note: optional translation key shown above the tables.
+//
+// Who came to an event: the members marked present; when nobody was marked
+// present, the members who answered "yes" are assumed to have come.
+
+const DAY = 24 * 3600;
+const ZONE = "America/Montreal";
+
+// Season of the colla and of the Cercle: from October 1st of a year to
+// September 30th of the next one. Season 2026 starts on October 1st 2026.
+export function seasonOf(unixSeconds) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: ZONE,
+    year: "numeric",
+    month: "numeric",
+  }).formatToParts(new Date(unixSeconds * 1000));
+  const year = Number(parts.find((p) => p.type === "year").value);
+  const month = Number(parts.find((p) => p.type === "month").value);
+  return month >= 10 ? year : year - 1;
+}
+
+function normalize(text) {
+  return (text || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+export function isTohu(event) {
+  return (
+    normalize(event.locationName).includes("tohu") ||
+    normalize(event.name).includes("tohu")
+  );
+}
+
+// Everything the reports share, computed once from the raw data.
+export function prepare(data, now = Date.now() / 1000) {
+  const events = (data.events || []).filter((e) => e.startDate <= now);
+  const membersByUuid = {};
+  for (const m of data.members || []) membersByUuid[m.uuid] = m;
+
+  const byEvent = {};
+  for (const p of data.participation || []) {
+    (byEvent[p.eventUuid] = byEvent[p.eventUuid] || []).push(p);
+  }
+
+  // Who came to each event, and whether presence was taken.
+  const came = {};
+  const presenceTaken = {};
+  for (const e of events) {
+    const rows = byEvent[e.uuid] || [];
+    const present = rows.filter((p) => p.presence === "yes");
+    presenceTaken[e.uuid] = present.length > 0;
+    const list =
+      present.length > 0 ? present : rows.filter((p) => p.answer === "yes");
+    came[e.uuid] = new Set(
+      list.map((p) => p.memberUuid).filter((u) => membersByUuid[u])
+    );
+  }
+
+  // Visits of each member (every type of event), sorted by date.
+  const visits = {};
+  for (const e of events) {
+    for (const u of came[e.uuid]) (visits[u] = visits[u] || []).push(e);
+  }
+
+  // Current state of each member for each dues collection.
+  const dues = {};
+  for (const s of data.duesStates || []) {
+    dues[s.memberUuid + "/" + s.collectionUuid] = s.status;
+  }
+
+  const seasons = [...new Set(events.map((e) => seasonOf(e.startDate)))].sort(
+    (a, b) => b - a
+  );
+  const current = seasonOf(now);
+  if (!seasons.includes(current)) seasons.unshift(current);
+
+  return {
+    now,
+    events,
+    membersByUuid,
+    byEvent,
+    came,
+    presenceTaken,
+    visits,
+    dues,
+    collections: data.duesCollections || [],
+    seasons,
+  };
+}
+
+const inSeason = (season) => (e) => seasonOf(e.startDate) === season;
+const isFormer = (m) => m.status === "deleted" || m.status === "purged";
+const paysDues = (m) => m.type === "member" || m.type === "admin";
+const percent = (part, total) =>
+  total > 0 ? Math.round((100 * part) / total) : 0;
+
+function memberCell(m) {
+  return {
+    uuid: m.uuid,
+    firstName: m.firstName,
+    lastName: m.lastName,
+    status: m.status,
+    type: m.type,
+  };
+}
+
+function byName(a, b) {
+  const x = a.member,
+    y = b.member;
+  if (!x.firstName !== !y.firstName) return x.firstName ? -1 : 1;
+  return (x.firstName + " " + x.lastName).localeCompare(
+    y.firstName + " " + y.lastName
+  );
+}
+
+// Per member: how many of the given events they came to.
+function attendanceRows(ctx, events) {
+  const counts = {};
+  const last = {};
+  for (const e of events) {
+    for (const u of ctx.came[e.uuid]) {
+      counts[u] = (counts[u] || 0) + 1;
+      last[u] = Math.max(last[u] || 0, e.startDate);
+    }
+  }
+  const max = Math.max(0, ...Object.values(counts));
+  return Object.keys(counts)
+    .map((u) => ({
+      member: memberCell(ctx.membersByUuid[u]),
+      count: { value: counts[u], max },
+      percent: percent(counts[u], events.length),
+      lastVisit: last[u],
+    }))
+    .sort((a, b) => b.count.value - a.count.value || byName(a, b));
+}
+
+function eventRows(ctx, events) {
+  const max = Math.max(0, ...events.map((e) => ctx.came[e.uuid].size));
+  return events
+    .slice()
+    .reverse()
+    .map((e) => ({
+      date: e.startDate,
+      event: e.name,
+      count: { value: ctx.came[e.uuid].size, max },
+      source:
+        ctx.presenceTaken[e.uuid] || ctx.came[e.uuid].size === 0
+          ? ""
+          : "answers",
+    }));
+}
+
+function eventSummary(ctx, events) {
+  const sizes = events.map((e) => ctx.came[e.uuid].size);
+  const total = sizes.reduce((a, b) => a + b, 0);
+  return [
+    { key: "events", value: events.length },
+    {
+      key: "average",
+      value: events.length ? Math.round((10 * total) / events.length) / 10 : 0,
+    },
+    { key: "max", value: Math.max(0, ...sizes) },
+    {
+      key: "people",
+      value: new Set(events.flatMap((e) => [...ctx.came[e.uuid]])).size,
+    },
+  ];
+}
+
+const ATTENDANCE_COLUMNS = [
+  { key: "member", kind: "member" },
+  { key: "count", kind: "bar" },
+  { key: "percent", kind: "percent" },
+  { key: "lastVisit", kind: "date" },
+];
+const EVENT_COLUMNS = [
+  { key: "date", kind: "date" },
+  { key: "event", kind: "text" },
+  { key: "count", kind: "bar" },
+  { key: "source", kind: "tags" },
+];
+
+// 1. Attendance of each member at the practices of the season.
+function attendance(ctx, season) {
+  const practices = ctx.events.filter(
+    (e) => e.type === "practice" && inSeason(season)(e)
+  );
+  return {
+    summary: eventSummary(ctx, practices),
+    tables: [
+      {
+        key: "members",
+        columns: ATTENDANCE_COLUMNS,
+        rows: attendanceRows(ctx, practices),
+      },
+    ],
+  };
+}
+
+// 2. How many came to each practice, month by month.
+function trend(ctx, season) {
+  const practices = ctx.events.filter(
+    (e) => e.type === "practice" && inSeason(season)(e)
+  );
+  const months = {};
+  for (const e of practices) {
+    const key = new Intl.DateTimeFormat("en-CA", {
+      timeZone: ZONE,
+      year: "numeric",
+      month: "2-digit",
+    }).format(new Date(e.startDate * 1000));
+    (months[key] = months[key] || []).push(ctx.came[e.uuid].size);
+  }
+  const averages = Object.keys(months)
+    .sort()
+    .map((key) => ({
+      month: key,
+      practices: months[key].length,
+      average:
+        Math.round(
+          (10 * months[key].reduce((a, b) => a + b, 0)) / months[key].length
+        ) / 10,
+    }));
+  const max = Math.max(0, ...averages.map((m) => m.average));
+  return {
+    summary: eventSummary(ctx, practices),
+    tables: [
+      {
+        key: "months",
+        columns: [
+          { key: "month", kind: "month" },
+          { key: "practices", kind: "number" },
+          { key: "average", kind: "bar" },
+        ],
+        rows: averages.map((m) => ({
+          ...m,
+          average: { value: m.average, max },
+        })),
+      },
+      {
+        key: "practices",
+        columns: EVENT_COLUMNS,
+        rows: eventRows(ctx, practices),
+      },
+    ],
+  };
+}
+
+// 3. Did those who said "yes" come? Only events where presence was taken.
+function reliability(ctx, season) {
+  const events = ctx.events.filter(
+    (e) => inSeason(season)(e) && ctx.presenceTaken[e.uuid]
+  );
+  const per = {};
+  let yesCame = 0,
+    yesAbsent = 0,
+    cameWithoutYes = 0;
+  for (const e of events) {
+    for (const p of ctx.byEvent[e.uuid] || []) {
+      if (!ctx.membersByUuid[p.memberUuid]) continue;
+      const row = (per[p.memberUuid] = per[p.memberUuid] || {
+        yesCame: 0,
+        yesAbsent: 0,
+        cameWithoutYes: 0,
+      });
+      if (p.answer === "yes" && p.presence === "yes") {
+        row.yesCame++;
+        yesCame++;
+      } else if (p.answer === "yes") {
+        row.yesAbsent++;
+        yesAbsent++;
+      } else if (p.presence === "yes") {
+        row.cameWithoutYes++;
+        cameWithoutYes++;
+      }
+    }
+  }
+  const rows = Object.keys(per)
+    .filter(
+      (u) => per[u].yesCame + per[u].yesAbsent + per[u].cameWithoutYes > 0
+    )
+    .map((u) => ({
+      member: memberCell(ctx.membersByUuid[u]),
+      ...per[u],
+      reliability:
+        per[u].yesCame + per[u].yesAbsent > 0
+          ? percent(per[u].yesCame, per[u].yesCame + per[u].yesAbsent)
+          : null,
+    }))
+    .sort(
+      (a, b) =>
+        b.yesAbsent - a.yesAbsent ||
+        b.cameWithoutYes - a.cameWithoutYes ||
+        byName(a, b)
+    );
+  return {
+    note: "reports.notes.reliability",
+    summary: [
+      { key: "eventsWithPresence", value: events.length },
+      {
+        key: "yesWhoCame",
+        value: percent(yesCame, yesCame + yesAbsent) + " %",
+      },
+      { key: "yesAbsent", value: yesAbsent },
+      { key: "cameWithoutYes", value: cameWithoutYes },
+    ],
+    tables: [
+      {
+        key: "members",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "yesCame", kind: "number" },
+          { key: "yesAbsent", kind: "number" },
+          { key: "cameWithoutYes", kind: "number" },
+          { key: "reliability", kind: "percent" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+// 4. Regulars who have not come for a while: at least 3 practices in the
+// last 6 months, but none in the last 4 weeks. Active members only.
+function dropping(ctx) {
+  const since = ctx.now - 182 * DAY;
+  const rows = [];
+  for (const m of Object.values(ctx.membersByUuid)) {
+    if (m.status !== "active" || m.type === "guest") continue;
+    const practices = (ctx.visits[m.uuid] || []).filter(
+      (e) => e.type === "practice"
+    );
+    const recent = practices.filter((e) => e.startDate >= since);
+    if (recent.length < 3) continue;
+    const last = practices[practices.length - 1].startDate;
+    if (ctx.now - last < 28 * DAY) continue;
+    rows.push({
+      member: memberCell(m),
+      recent: recent.length,
+      lastVisit: last,
+      weeks: Math.floor((ctx.now - last) / (7 * DAY)),
+    });
+  }
+  rows.sort((a, b) => a.weeks - b.weeks || byName(a, b));
+  return {
+    note: "reports.notes.dropping",
+    summary: [{ key: "dropping", value: rows.length }],
+    tables: [
+      {
+        key: "members",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "recent", kind: "number" },
+          { key: "lastVisit", kind: "date" },
+          { key: "weeks", kind: "number" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+// 5. Members whose first visit was in the season: do they keep coming?
+function newcomers(ctx, season) {
+  const rows = [];
+  let after1 = 0,
+    after3 = 0,
+    after6 = 0;
+  for (const [u, visits] of Object.entries(ctx.visits)) {
+    const first = visits[0].startDate;
+    if (seasonOf(first) !== season) continue;
+    const last = visits[visits.length - 1].startDate;
+    if (last - first >= 30 * DAY) after1++;
+    if (last - first >= 91 * DAY) after3++;
+    if (last - first >= 182 * DAY) after6++;
+    rows.push({
+      member: memberCell(ctx.membersByUuid[u]),
+      firstVisit: first,
+      visits: visits.length,
+      lastVisit: last,
+      stillComing: ctx.now - last <= 60 * DAY ? "yes" : "no",
+    });
+  }
+  rows.sort((a, b) => b.firstVisit - a.firstVisit);
+  return {
+    note: "reports.notes.newcomers",
+    summary: [
+      { key: "newcomers", value: rows.length },
+      { key: "after1", value: after1 },
+      { key: "after3", value: after3 },
+      { key: "after6", value: after6 },
+      {
+        key: "stillComing",
+        value: rows.filter((r) => r.stillComing === "yes").length,
+      },
+    ],
+    tables: [
+      {
+        key: "members",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "firstVisit", kind: "date" },
+          { key: "visits", kind: "number" },
+          { key: "lastVisit", kind: "date" },
+          { key: "stillComing", kind: "tags" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+const settled = (status) => status === "paid" || status === "exempt";
+
+// 6. Members who came this season but are not registered with the Cercle.
+function notCercle(ctx, season) {
+  const cercle = ctx.collections.find(
+    (c) => c.season === season && c.kind === "cercle"
+  );
+  if (!cercle)
+    return { note: "reports.notes.noCercle", summary: [], tables: [] };
+  const rows = [];
+  for (const [u, visits] of Object.entries(ctx.visits)) {
+    const m = ctx.membersByUuid[u];
+    if (!paysDues(m) || isFormer(m)) continue;
+    const thisSeason = visits.filter(inSeason(season));
+    if (thisSeason.length === 0) continue;
+    if (settled(ctx.dues[u + "/" + cercle.uuid])) continue;
+    rows.push({
+      member: memberCell(m),
+      visits: visits.length,
+      seasonVisits: thisSeason.length,
+      firstVisit: visits[0].startDate,
+    });
+  }
+  rows.sort((a, b) => b.seasonVisits - a.seasonVisits || byName(a, b));
+  return {
+    note: "reports.notes.notCercle",
+    summary: [{ key: "notCercle", value: rows.length }],
+    tables: [
+      {
+        key: "members",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "seasonVisits", kind: "number" },
+          { key: "visits", kind: "number" },
+          { key: "firstVisit", kind: "date" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+// Members who are asked to pay: active members and admins.
+function concerned(ctx) {
+  return Object.values(ctx.membersByUuid).filter(
+    (m) => m.status === "active" && paysDues(m)
+  );
+}
+
+// 7. State of each collection of the season.
+function duesState(ctx, season) {
+  const collections = ctx.collections.filter((c) => c.season === season);
+  if (collections.length === 0)
+    return { note: "reports.notes.noDues", summary: [], tables: [] };
+  const people = concerned(ctx);
+  let total = 0;
+  const rows = collections.map((c) => {
+    const paid = Object.values(ctx.membersByUuid).filter(
+      (m) => ctx.dues[m.uuid + "/" + c.uuid] === "paid"
+    ).length;
+    const exempt = Object.values(ctx.membersByUuid).filter(
+      (m) => ctx.dues[m.uuid + "/" + c.uuid] === "exempt"
+    ).length;
+    const unpaid = people.filter(
+      (m) => !settled(ctx.dues[m.uuid + "/" + c.uuid])
+    ).length;
+    total += (paid * c.amount) / 100;
+    return {
+      kind: c.kind,
+      amount: c.amount / 100 + " $",
+      dueDate: c.dueDate,
+      paid,
+      exempt,
+      unpaid,
+      collected: (paid * c.amount) / 100 + " $",
+    };
+  });
+  return {
+    note: "reports.notes.dues",
+    summary: [
+      { key: "concerned", value: people.length },
+      { key: "collected", value: total + " $" },
+    ],
+    tables: [
+      {
+        key: "collections",
+        columns: [
+          { key: "kind", kind: "duesKind" },
+          { key: "amount", kind: "text" },
+          { key: "dueDate", kind: "date" },
+          { key: "paid", kind: "number" },
+          { key: "exempt", kind: "number" },
+          { key: "unpaid", kind: "number" },
+          { key: "collected", kind: "text" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+// 8. Members who come often but have not paid a collection that is due.
+function unpaidAttendees(ctx, season) {
+  const due = ctx.collections.filter(
+    (c) => c.season === season && c.dueDate && c.dueDate <= ctx.now
+  );
+  const rows = [];
+  for (const m of concerned(ctx)) {
+    const practices = (ctx.visits[m.uuid] || []).filter(
+      (e) => e.type === "practice" && inSeason(season)(e)
+    );
+    if (practices.length < 2) continue;
+    const unpaid = due
+      .filter((c) => !settled(ctx.dues[m.uuid + "/" + c.uuid]))
+      .map((c) => c.kind);
+    if (unpaid.length === 0) continue;
+    rows.push({ member: memberCell(m), practices: practices.length, unpaid });
+  }
+  rows.sort((a, b) => b.practices - a.practices || byName(a, b));
+  return {
+    note: "reports.notes.unpaidAttendees",
+    summary: [{ key: "unpaidAttendees", value: rows.length }],
+    tables: [
+      {
+        key: "members",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "practices", kind: "number" },
+          { key: "unpaid", kind: "duesKinds" },
+        ],
+        rows,
+      },
+    ],
+  };
+}
+
+// 9. Shirts of the active members.
+function shirts(ctx) {
+  const active = Object.values(ctx.membersByUuid).filter(
+    (m) => m.status === "active" && m.type !== "guest"
+  );
+  const sizes = {};
+  for (const m of active)
+    if (m.shirtSize) sizes[m.shirtSize] = (sizes[m.shirtSize] || 0) + 1;
+  const max = Math.max(0, ...Object.values(sizes));
+  const without = active
+    .filter((m) => !m.shirtSize)
+    .map((m) => ({
+      member: memberCell(m),
+      memberType: m.type === "canalla" ? ["canalla"] : [],
+    }))
+    .sort(byName);
+  return {
+    summary: [
+      { key: "activeMembers", value: active.length },
+      { key: "withShirt", value: active.length - without.length },
+      { key: "withoutShirt", value: without.length },
+    ],
+    tables: [
+      {
+        key: "sizes",
+        columns: [
+          { key: "size", kind: "text" },
+          { key: "count", kind: "bar" },
+        ],
+        rows: Object.keys(sizes)
+          .map(Number)
+          .sort((a, b) => a - b)
+          .map((s) => ({ size: String(s), count: { value: sizes[s], max } })),
+      },
+      {
+        key: "withoutShirt",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "memberType", kind: "tags" },
+        ],
+        rows: without,
+      },
+    ],
+  };
+}
+
+// 10. Rehearsals of the musicians and musicians at the presentations.
+function musicians(ctx, season) {
+  const rehearsals = ctx.events.filter(
+    (e) => e.type === "music" && inSeason(season)(e)
+  );
+  const presentations = ctx.events.filter(
+    (e) => e.type === "presentation" && inSeason(season)(e)
+  );
+  const musicianUuids = new Set(
+    Object.values(ctx.membersByUuid)
+      .filter((m) => m.musician === 1 && !isFormer(m))
+      .map((m) => m.uuid)
+  );
+  for (const e of rehearsals)
+    for (const u of ctx.came[e.uuid]) musicianUuids.add(u);
+  const rows = [...musicianUuids]
+    .map((u) => ({
+      member: memberCell(ctx.membersByUuid[u]),
+      rehearsals: rehearsals.filter((e) => ctx.came[e.uuid].has(u)).length,
+      presentations: presentations.filter((e) => ctx.came[e.uuid].has(u))
+        .length,
+    }))
+    .sort((a, b) => b.rehearsals - a.rehearsals || byName(a, b));
+  const atPresentations = presentations
+    .slice()
+    .reverse()
+    .map((e) => ({
+      date: e.startDate,
+      event: e.name,
+      musicians: [...ctx.came[e.uuid]].filter((u) => musicianUuids.has(u))
+        .length,
+    }));
+  return {
+    summary: [
+      { key: "musicians", value: musicianUuids.size },
+      ...eventSummary(ctx, rehearsals).filter((s) => s.key !== "people"),
+    ],
+    tables: [
+      {
+        key: "musicians",
+        columns: [
+          { key: "member", kind: "member" },
+          { key: "rehearsals", kind: "number" },
+          { key: "presentations", kind: "number" },
+        ],
+        rows,
+      },
+      {
+        key: "rehearsals",
+        columns: EVENT_COLUMNS,
+        rows: eventRows(ctx, rehearsals),
+      },
+      {
+        key: "musiciansAtPresentations",
+        columns: [
+          { key: "date", kind: "date" },
+          { key: "event", kind: "text" },
+          { key: "musicians", kind: "number" },
+        ],
+        rows: atPresentations,
+      },
+    ],
+  };
+}
+
+// 11. Who took part in the presentations (actuacions).
+function presentations(ctx, season) {
+  const events = ctx.events.filter(
+    (e) => e.type === "presentation" && inSeason(season)(e)
+  );
+  return {
+    summary: eventSummary(ctx, events),
+    tables: [
+      {
+        key: "presentations",
+        columns: EVENT_COLUMNS,
+        rows: eventRows(ctx, events),
+      },
+      {
+        key: "members",
+        columns: ATTENDANCE_COLUMNS,
+        rows: attendanceRows(ctx, events),
+      },
+    ],
+  };
+}
+
+// 12. Practices at the TOHU: how many come, and who.
+function tohu(ctx, season) {
+  const practices = ctx.events.filter(
+    (e) => e.type === "practice" && inSeason(season)(e) && isTohu(e)
+  );
+  return {
+    note: "reports.notes.tohu",
+    summary: eventSummary(ctx, practices),
+    tables: [
+      {
+        key: "practices",
+        columns: EVENT_COLUMNS,
+        rows: eventRows(ctx, practices),
+      },
+      {
+        key: "members",
+        columns: ATTENDANCE_COLUMNS,
+        rows: attendanceRows(ctx, practices),
+      },
+    ],
+  };
+}
+
+// The reports, in the order of the menu. season: whether a season is chosen.
+export const REPORTS = [
+  { id: "tohu", season: true, compute: tohu },
+  { id: "attendance", season: true, compute: attendance },
+  { id: "trend", season: true, compute: trend },
+  { id: "reliability", season: true, compute: reliability },
+  { id: "dropping", season: false, compute: dropping },
+  { id: "newcomers", season: true, compute: newcomers },
+  { id: "notCercle", season: true, compute: notCercle },
+  { id: "dues", season: true, compute: duesState },
+  { id: "unpaidAttendees", season: true, compute: unpaidAttendees },
+  { id: "shirts", season: false, compute: shirts },
+  { id: "musicians", season: true, compute: musicians },
+  { id: "presentations", season: true, compute: presentations },
+];
