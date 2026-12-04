@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.27.0] - 2026-12-04
+
+### Added
+
+- Report "Participation d'un membre" (admins only): choose a member and a calendar year to see, month by month, how many events they came to out of how many events there were, as a chart and a table, with the list of the events. Filter by kind of events: all, practices, actuacions, practices at the TOHU. Only past events since the member's first visit are counted, without cancelled events; the rehearsals of the musicians count only for musicians; when presence was not taken, a "yes" answer is counted and shown hatched. Not shown to the members themselves.
+
 ## [1.26.0] - 2026-12-04
 
 Requires API 0.40.0.

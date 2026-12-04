@@ -461,7 +461,10 @@
       "withShirt": "amb camisa",
       "withoutShirt": "sense camisa",
       "musicians": "músics",
-      "years": "anys"
+      "years": "anys",
+      "participations": "participacions",
+      "rate": "taxa de participació",
+      "assumed": "segons les respostes"
     },
     "tables": {
       "members": "Membres",
@@ -475,7 +478,8 @@
       "musiciansAtPresentations": "Músics a les actuacions",
       "presentations": "Actuacions",
       "years": "Per any",
-      "membersByYear": "Participació per membre"
+      "membersByYear": "Participació per membre",
+      "events": "Esdeveniments"
     },
     "col": {
       "member": "Membre",
@@ -513,7 +517,10 @@
       "year": "Any",
       "max": "Màxim",
       "people": "Persones",
-      "total": "Total"
+      "total": "Total",
+      "events": "Esdeveniments",
+      "came": "Ha vingut",
+      "type": "Tipus"
     },
     "notes": {
       "reliability": "«Fiabilitat»: la part dels «sí» en què la persona va venir de debò.",
@@ -524,7 +531,10 @@
       "noDues": "No hi ha cap recollida per a aquesta temporada.",
       "dues": "«No pagat» compta els membres actius (sense canalla ni convidats) que no han pagat ni han estat exempts.",
       "unpaidAttendees": "Membres actius, sense canalla ni convidats. Cal recordar-ho amb tacte: l'enviament continua sent manual.",
-      "tohu": "Un assaig és a la TOHU quan el lloc o el nom conté «TOHU». Si no es va passar llista, es compten els qui havien respost «sí»."
+      "tohu": "Un assaig és a la TOHU quan el lloc o el nom conté «TOHU». Si no es va passar llista, es compten els qui havien respost «sí».",
+      "chooseMember": "Tria un membre.",
+      "neverCame": "Aquest membre encara no ha vingut a cap esdeveniment.",
+      "memberYear": "Només es compten els esdeveniments passats des de la seva primera vinguda, sense els anul·lats. Els assajos dels músics només compten per als músics. Si l'assistència no s'ha anotat, es compta la seva resposta «sí»."
     },
     "tags": {
       "answers": "Segons les respostes",
@@ -536,6 +546,26 @@
     "presentationsByYear": {
       "title": "Actuacions any per any",
       "help": "Des de l'inici d'Amunt: quantes actuacions cada any, quantes persones hi han participat, i a quantes ha participat cadascú, any per any."
+    },
+    "memberYear": {
+      "title": "Participació d'un membre",
+      "help": "Per a un membre i un any, a quants esdeveniments va venir cada mes, comparat amb el nombre d'esdeveniments del mes."
+    },
+    "member": "Membre",
+    "chooseMember": "Tria un membre…",
+    "kind": "Esdeveniments",
+    "kinds": {
+      "all": "Tots els esdeveniments",
+      "practice": "Assajos",
+      "presentation": "Actuacions",
+      "tohu": "Assajos a la TOHU"
+    },
+    "chart": {
+      "title": "Mes a mes",
+      "events": "Esdeveniments",
+      "came": "Participacions",
+      "assumed": "Segons les respostes (assistència no anotada)",
+      "firstVisit": "Primera vinguda: {date}. Els mesos d'abans estan ratllats i no compten."
     }
   }
 }
