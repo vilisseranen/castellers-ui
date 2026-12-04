@@ -467,10 +467,26 @@
     "badges": "Badges",
     "summary": "Participation",
     "dues": "Cotisations",
-    "duesInfo": "Combien ça coûte"
+    "duesInfo": "Combien ça coûte",
+    "reports": "Rapports"
   },
   "summary": {
     "title": "Participation pour les évènements à venir",
     "total": "Total"
+  },
+  "reports": {
+    "title": "Rapports",
+    "loading": "Chargement…",
+    "lastPractices": {
+      "title": "Présences à la dernière pratique de l'année",
+      "help": "Pour chaque année depuis le début d'Amunt : qui était à la dernière pratique de l'année. Si personne n'a été marqué présent ce jour-là, on compte ceux qui avaient répondu qu'ils viendraient.",
+      "empty": "Aucune pratique pour le moment.",
+      "count": "{count} présents",
+      "answersHelp": "Les présences n'ont pas été notées à cette pratique : voici ceux qui avaient répondu qu'ils viendraient.",
+      "source": {
+        "answers": "D'après les réponses",
+        "none": "Rien de noté"
+      }
+    }
   }
 }

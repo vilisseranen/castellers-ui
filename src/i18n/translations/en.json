@@ -466,10 +466,26 @@
     "badges": "Badges",
     "summary": "Summary",
     "dues": "Dues",
-    "duesInfo": "How much does it cost"
+    "duesInfo": "How much does it cost",
+    "reports": "Reports"
   },
   "summary": {
     "title": "Participants for upcoming events",
     "total": "Total"
+  },
+  "reports": {
+    "title": "Reports",
+    "loading": "Loading…",
+    "lastPractices": {
+      "title": "Attendance at the last practice of the year",
+      "help": "For every year since Amunt started: who came to the last practice of the year. If nobody was marked present that day, the members who said they would come are counted instead.",
+      "empty": "No practice yet.",
+      "count": "{count} present",
+      "answersHelp": "Presence was not taken at this practice: here are the members who said they would come.",
+      "source": {
+        "answers": "From the answers",
+        "none": "Nothing recorded"
+      }
+    }
   }
 }

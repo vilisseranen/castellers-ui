@@ -369,6 +369,22 @@
     "myBadges": "Les meves insígnies",
     "badges": "Insígnies",
     "dues": "Quotes",
-    "duesInfo": "Quant costa"
+    "duesInfo": "Quant costa",
+    "reports": "Informes"
+  },
+  "reports": {
+    "title": "Informes",
+    "loading": "Carregant…",
+    "lastPractices": {
+      "title": "Assistència a l'últim assaig de l'any",
+      "help": "Per a cada any des de l'inici d'Amunt: qui va venir a l'últim assaig de l'any. Si ningú no va ser marcat present aquell dia, es compten els qui havien dit que vindrien.",
+      "empty": "Encara no hi ha cap assaig.",
+      "count": "{count} presents",
+      "answersHelp": "No es va passar llista en aquest assaig: aquests són els qui havien dit que vindrien.",
+      "source": {
+        "answers": "Segons les respostes",
+        "none": "No hi ha res anotat"
+      }
+    }
   }
 }

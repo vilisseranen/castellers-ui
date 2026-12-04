@@ -16,6 +16,7 @@ import MyBadges from "../views/MyBadges-View.vue";
 import Dues from "../views/Dues-View.vue";
 import DuesInfo from "../views/DuesInfo-View.vue";
 import EventTemplates from "../views/EventTemplates-View.vue";
+import Reports from "../views/Reports-View.vue";
 
 const routes = [
   {
@@ -140,6 +141,14 @@ const routes = [
         path: "dues",
         name: "Dues",
         component: Dues,
+        meta: {
+          requiresAuth: true,
+        },
+      },
+      {
+        path: "reports",
+        name: "Reports",
+        component: Reports,
         meta: {
           requiresAuth: true,
         },
