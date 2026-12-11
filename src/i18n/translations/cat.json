@@ -105,6 +105,8 @@
   "members": {
     "musician": "Músic",
     "musicianHelp": "Toca amb els músics de la colla: veu els seus assajos per defecte i en rep els correus.",
+    "musicLead": "Responsable del grup de música",
+    "musicLeadHelp": "Rep la llista de participants als assajos de música, i és avisat quan un músic canvia la resposta després de l'enviament de la llista. N'hi pot haver més d'un.",
     "shirtSummary": "Camisa: {details}",
     "shirtSize": "Talla de camisa",
     "shirtSizeNone": "Cap o desconeguda",
