@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.28.0] - 2026-12-11
+
+Requires API 0.41.0.
+
+### Added
+
+- Member form (admins): a "Responsable du groupe de musique" switch. There can be several. Leaders receive the list of the participants to the rehearsals of the musicians, and are told when a musician changes their answer after that list was sent. A member who is a leader sees it on their profile, without being able to change it.
+- Nothing to do in the UI for the other part of API 0.41.0: once the list of the participants to an event was sent, the admins are emailed at once about every change of answer.
+
 ## [1.27.0] - 2026-12-04
 
 ### Added

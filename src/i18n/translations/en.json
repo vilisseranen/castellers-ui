@@ -182,6 +182,8 @@
   "members": {
     "musician": "Musician",
     "musicianHelp": "Plays with the musicians of the colla: sees their rehearsals by default and gets their emails.",
+    "musicLead": "Leader of the musicians",
+    "musicLeadHelp": "Gets the list of the participants to the rehearsals of the musicians, and is told when a musician changes their answer after the list was sent. There can be several.",
     "shirtSummary": "Shirt: {details}",
     "shirtSize": "Shirt size",
     "shirtSizeNone": "None or unknown",

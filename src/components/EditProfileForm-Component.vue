@@ -268,6 +268,22 @@
             <span>{{ $t("members.musician") }}</span>
           </span>
         </div>
+        <!-- Leaders of the musicians: there can be several. Only admins set it. -->
+        <div class="field column is-12" v-if="type === 'admin'">
+          <label class="label">{{ $t("members.musicLead") }}</label>
+          <o-switch v-model="musicLeadSwitch" variant="music">
+            {{ musicLeadSwitch ? $t("general.yes") : $t("general.no") }}
+          </o-switch>
+          <p class="help">{{ $t("members.musicLeadHelp") }}</p>
+        </div>
+        <div class="column is-12" v-else-if="current_user.musicLead === 1">
+          <span class="tag is-music is-medium">
+            <span class="icon is-small">
+              <i class="fas fa-music"></i>
+            </span>
+            <span>{{ $t("members.musicLead") }}</span>
+          </span>
+        </div>
         <!-- Shirt of the colla: not everybody has one. Only admins note it. -->
         <div class="field column is-6" v-if="type === 'admin'">
           <label class="label">{{ $t("members.shirtSize") }}</label>
@@ -485,6 +501,14 @@ export default {
       },
       set: function (value) {
         this.current_user.musician = value ? 1 : 0;
+      },
+    },
+    musicLeadSwitch: {
+      get: function () {
+        return this.current_user.musicLead === 1;
+      },
+      set: function (value) {
+        this.current_user.musicLead = value ? 1 : 0;
       },
     },
     current_user: {
