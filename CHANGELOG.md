@@ -10,7 +10,7 @@ The UI version is defined in [`package.json`](package.json) (`version` field).
 
 ### Added
 
-- A public page, `/agenda/`, with the next practices and presentations, in French, Catalan and English (`?lang=fr`, `ca` or `en`). It is made to be embedded in the website of the Castellers de Montréal, so that dates, places and cancellations are only kept up to date in Amunt. It shows neither social events nor the rehearsals of the musicians, and never uses the session of a member. It is the only page of the app that another site may embed, and only www.castellersdemontreal.info may.
+- A public page, `/agenda/`, with the next practices and presentations, in French, Catalan and English (`?lang=fr`, `ca` or `en`). It is made to be embedded in the website of the Castellers de Montréal, so that dates, places and cancellations are only kept up to date in Amunt. It shows neither social events nor the rehearsals of the musicians, and never uses the session of a member. It is the only page of the app that another site may embed, and only castellersdemontreal.info (with or without www) may.
 
 ## [1.28.0] - 2026-12-11
 
