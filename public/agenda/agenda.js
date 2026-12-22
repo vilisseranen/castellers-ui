@@ -1,0 +1,194 @@
+// Public page with the next practices and presentations, made to be embedded in
+// www.castellersdemontreal.info: /agenda/?lang=fr (or ca, en).
+//
+// It is kept apart from the app on purpose. It shows the same thing to
+// everybody: it never reads the session of a member who is logged in to Amunt.
+
+const PRACTICES = 4;
+const PRESENTATIONS = 3;
+const TIME_ZONE = "America/Toronto";
+
+const TEXTS = {
+  fr: {
+    locale: "fr-CA",
+    practice: "Prochains entraînements",
+    presentation: "Prochaines prestations",
+    noPractice: "Aucun entraînement n’est prévu pour le moment.",
+    to: "à",
+    cancelled: "Annulé",
+    details: "À savoir",
+    loading: "Chargement…",
+    error: "Le calendrier ne peut pas être affiché pour le moment.",
+    all: "Voir tout le calendrier dans Amunt",
+  },
+  ca: {
+    locale: "ca-ES",
+    practice: "Pròxims assaigs",
+    presentation: "Pròximes actuacions",
+    noPractice: "De moment no hi ha cap assaig previst.",
+    to: "a",
+    cancelled: "Anul·lat",
+    details: "Informació útil",
+    loading: "S’està carregant…",
+    error: "Ara mateix no es pot mostrar el calendari.",
+    all: "Consulta tot el calendari a Amunt",
+  },
+  en: {
+    locale: "en-CA",
+    practice: "Upcoming practices",
+    presentation: "Upcoming performances",
+    noPractice: "No practice is planned at the moment.",
+    to: "to",
+    cancelled: "Cancelled",
+    details: "Good to know",
+    loading: "Loading…",
+    error: "The calendar cannot be shown at the moment.",
+    all: "See the whole calendar in Amunt",
+  },
+};
+
+const requested = new URLSearchParams(window.location.search).get("lang");
+const lang = Object.keys(TEXTS).includes(requested) ? requested : "fr";
+const texts = TEXTS[lang];
+
+// The API is on the "api." subdomain of the app, or proxied in development.
+const { hostname } = window.location;
+const local = hostname === "localhost" || hostname === "127.0.0.1";
+const API_URL = (local ? "" : `https://api.${hostname}`) + "/api/v1";
+
+async function get(path) {
+  const response = await fetch(API_URL + path, { credentials: "omit" });
+  if (!response.ok) {
+    throw new Error(`${path}: ${response.status}`);
+  }
+  return response.json();
+}
+
+// The list has neither the place nor the description: they are read event by
+// event. Without them, the date is still worth showing.
+async function getEvents(type, limit) {
+  const events = await get(`/events?page=0&limit=${limit}&type=${type}`);
+  return Promise.all(
+    events.map((event) =>
+      get(`/events/${event.uuid}`)
+        .then((details) => ({ ...event, ...details }))
+        .catch(() => event)
+    )
+  );
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text) {
+    node.textContent = text;
+  }
+  return node;
+}
+
+function link(href, text) {
+  const node = element("a", "", text);
+  node.href = href;
+  node.target = "_blank";
+  node.rel = "noopener";
+  return node;
+}
+
+function format(timestamp, options) {
+  return new Intl.DateTimeFormat(texts.locale, {
+    timeZone: TIME_ZONE,
+    ...options,
+  }).format(new Date(timestamp * 1000));
+}
+
+function when(event) {
+  const day = { weekday: "long", day: "numeric", month: "long" };
+  const time = { hour: "numeric", minute: "2-digit" };
+  const start = format(event.startDate, time);
+  const end = format(event.endDate, time);
+  return `${format(event.startDate, day)}, ${start} ${texts.to} ${end}`;
+}
+
+function place(event) {
+  const { lat, lng } = event.location || {};
+  const query = lat && lng ? `${lat},${lng}` : event.locationName;
+  const node = element("p", "place");
+  node.append(
+    link(
+      "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(query),
+      event.locationName
+    )
+  );
+  return node;
+}
+
+// The next event that takes place is shown in full. The others take a line or
+// two, with their name and place only when they differ from it.
+function item(event, next) {
+  const cancelled = event.cancelled === 1;
+  const isNext = event === next;
+  const node = element("li", isNext ? "next" : cancelled ? "cancelled" : "");
+  if (cancelled) {
+    node.append(element("span", "badge", texts.cancelled));
+  }
+  node.append(element("p", "date", when(event)));
+  if (isNext || !next || event.name !== next.name) {
+    node.append(element("p", "name", event.name));
+  }
+  if (
+    event.locationName &&
+    (isNext || !next || event.locationName !== next.locationName)
+  ) {
+    node.append(place(event));
+  }
+  if (isNext && event.description) {
+    const details = element("details");
+    details.append(
+      element("summary", "", texts.details),
+      element("p", "description", event.description)
+    );
+    node.append(details);
+  }
+  return node;
+}
+
+function section(title, events, emptyMessage) {
+  const node = element("section");
+  node.append(element("h2", "", title));
+  if (events.length === 0) {
+    node.append(element("p", "message", emptyMessage));
+    return node;
+  }
+  const next = events.find((event) => event.cancelled !== 1);
+  const list = element("ul");
+  list.append(...events.map((event) => item(event, next)));
+  node.append(list);
+  return node;
+}
+
+async function show() {
+  const main = document.getElementById("agenda");
+  const footer = element("footer");
+  footer.append(link("/events", texts.all));
+  document.documentElement.lang = lang;
+  main.replaceChildren(element("p", "message", texts.loading));
+  try {
+    const [practices, presentations] = await Promise.all([
+      getEvents("practice", PRACTICES),
+      getEvents("presentation", PRESENTATIONS),
+    ]);
+    const sections = [section(texts.practice, practices, texts.noPractice)];
+    if (presentations.length > 0) {
+      sections.push(section(texts.presentation, presentations));
+    }
+    main.replaceChildren(...sections, footer);
+  } catch (error) {
+    console.error(error);
+    main.replaceChildren(element("p", "message", texts.error), footer);
+  }
+}
+
+show();
