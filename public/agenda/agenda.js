@@ -17,6 +17,7 @@ const TEXTS = {
     to: "à",
     cancelled: "Annulé",
     details: "À savoir",
+    noPlace: "Lieu à confirmer",
     loading: "Chargement…",
     error: "Le calendrier ne peut pas être affiché pour le moment.",
     all: "Voir tout le calendrier dans Amunt",
@@ -29,6 +30,7 @@ const TEXTS = {
     to: "a",
     cancelled: "Anul·lat",
     details: "Informació útil",
+    noPlace: "Lloc per confirmar",
     loading: "S’està carregant…",
     error: "Ara mateix no es pot mostrar el calendari.",
     all: "Consulta tot el calendari a Amunt",
@@ -41,6 +43,7 @@ const TEXTS = {
     to: "to",
     cancelled: "Cancelled",
     details: "Good to know",
+    noPlace: "Place to be confirmed",
     loading: "Loading…",
     error: "The calendar cannot be shown at the moment.",
     all: "See the whole calendar in Amunt",
@@ -106,9 +109,17 @@ function format(timestamp, options) {
 function when(event) {
   const day = { weekday: "long", day: "numeric", month: "long" };
   const time = { hour: "numeric", minute: "2-digit" };
-  const start = format(event.startDate, time);
+  const startDay = format(event.startDate, day);
+  const endDay = format(event.endDate, day);
+  const start = `${startDay}, ${format(event.startDate, time)}`;
+  if (event.endDate <= event.startDate) {
+    return start;
+  }
+  // An evening that ends after midnight is not an event of several days.
+  const severalDays =
+    endDay !== startDay && event.endDate - event.startDate > 12 * 3600;
   const end = format(event.endDate, time);
-  return `${format(event.startDate, day)}, ${start} ${texts.to} ${end}`;
+  return `${start} ${texts.to} ${severalDays ? `${endDay}, ` : ""}${end}`;
 }
 
 function place(event) {
@@ -143,6 +154,9 @@ function item(event, next) {
     (isNext || !next || event.locationName !== next.locationName)
   ) {
     node.append(place(event));
+  } else if (!event.locationName && !cancelled) {
+    // Without this, it would seem to be at the same place as the next event.
+    node.append(element("p", "place", texts.noPlace));
   }
   if (isNext && event.description) {
     const details = element("details");
@@ -174,6 +188,7 @@ async function show() {
   const footer = element("footer");
   footer.append(link("/events", texts.all));
   document.documentElement.lang = lang;
+  main.setAttribute("aria-busy", "true");
   main.replaceChildren(element("p", "message", texts.loading));
   try {
     const [practices, presentations] = await Promise.all([
@@ -189,6 +204,7 @@ async function show() {
     console.error(error);
     main.replaceChildren(element("p", "message", texts.error), footer);
   }
+  main.removeAttribute("aria-busy");
 }
 
 show();
