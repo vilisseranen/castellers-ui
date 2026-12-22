@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.29.0] - 2026-12-22
+
+### Added
+
+- A public page, `/agenda/`, with the next practices and presentations, in French, Catalan and English (`?lang=fr`, `ca` or `en`). It is made to be embedded in the website of the Castellers de Montréal, so that dates, places and cancellations are only kept up to date in Amunt. It shows neither social events nor the rehearsals of the musicians, and never uses the session of a member. It is the only page of the app that another site may embed, and only www.castellersdemontreal.info may.
+
 ## [1.28.0] - 2026-12-11
 
 Requires API 0.41.0.

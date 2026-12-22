@@ -19,7 +19,7 @@ export default [
   },
   {
     // App code runs in the browser: flag leftover Node/webpack globals such as process or require.
-    files: ["src/**/*.{js,vue}"],
+    files: ["src/**/*.{js,vue}", "public/**/*.js"],
     languageOptions: { globals: globals.browser },
   },
   {

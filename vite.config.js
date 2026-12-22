@@ -83,8 +83,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg,ico,woff2}"],
+        // The public agenda has its own headers, which allow the website to
+        // embed it: it must always come from the server.
+        globIgnores: ["agenda/**"],
         // Never serve API calls from the cache or rewrite them to index.html.
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/agenda(?:[/?]|$)/],
       },
     }),
   ],
