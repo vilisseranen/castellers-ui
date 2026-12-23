@@ -39,8 +39,20 @@ hr {
   margin-right: 5px;
 }
 
+// In the burger menu the dropdown is always open: no arrow.
+@media screen and (max-width: $navbar-breakpoint - 1px) {
+  .navbar-link:not(.is-arrowless)::after {
+    display: none;
+  }
+}
+
 #menuTitle {
   margin-left: 10px;
+
+  // On smaller screens, the room goes to the menu.
+  @media screen and (min-width: $widescreen) and (max-width: 1599px) {
+    display: none;
+  }
 }
 
 .card-content a {
