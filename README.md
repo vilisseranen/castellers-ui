@@ -31,6 +31,10 @@ npm run lint
 ```
 <iframe src="https://amunt.castellersdemontreal.info/agenda/?lang=fr" title="Prochains entraînements" loading="lazy" style="width:100%;height:560px;border:0"></iframe>
 ```
+`next.html` is only one line, with a transparent background, for the photo of the home page: "Prochain entraînement : jeudi 14 janvier, 19 h 00". It leads to the page of the website about the practices, skips cancelled practices, and stays empty when there is none:
+```
+<iframe src="https://amunt.castellersdemontreal.info/agenda/next.html?lang=fr" title="Prochain entraînement" style="width:100%;height:36px;border:0"></iframe>
+```
 `lang` is `fr` (default), `ca` or `en`. The sites allowed to embed it are listed in `deployment/fly.io/etc/security-headers-agenda.conf`. In development, open http://localhost:5173/agenda/index.html.
 
 ### Configuration

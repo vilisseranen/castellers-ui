@@ -116,3 +116,26 @@ summary {
 footer {
   margin-top: 1.5rem;
 }
+
+/* next.html: one line, laid over a photo of the website. With a dark colour
+   scheme, browsers would paint an opaque background behind it. */
+.line {
+  color-scheme: normal;
+}
+
+.line body {
+  padding: 0.25rem;
+  background: transparent;
+  color: #fff;
+  font-size: clamp(0.75rem, 3.5vw, 1rem);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+}
+
+.line main {
+  max-width: none;
+}
+
+.line a {
+  text-underline-offset: 0.25em;
+}

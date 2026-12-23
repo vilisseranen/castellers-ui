@@ -1,17 +1,22 @@
 // Public page with the next practices and presentations, made to be embedded in
 // www.castellersdemontreal.info: /agenda/?lang=fr (or ca, en).
 //
+// next.html, next to it, is only one line with the date of the next practice.
+//
 // It is kept apart from the app on purpose. It shows the same thing to
 // everybody: it never reads the session of a member who is logged in to Amunt.
 
 const PRACTICES = 4;
 const PRESENTATIONS = 3;
+const WEBSITE = "https://www.castellersdemontreal.info";
 const TIME_ZONE = "America/Toronto";
 
 const TEXTS = {
   fr: {
     locale: "fr-CA",
     practice: "Prochains entraînements",
+    next: "Prochain entraînement :",
+    practicePage: "/entrainements/",
     presentation: "Prochaines prestations",
     noPractice: "Aucun entraînement n’est prévu pour le moment.",
     to: "à",
@@ -25,6 +30,8 @@ const TEXTS = {
   ca: {
     locale: "ca-ES",
     practice: "Pròxims assaigs",
+    next: "Pròxim assaig:",
+    practicePage: "/ca/assaigs/",
     presentation: "Pròximes actuacions",
     noPractice: "De moment no hi ha cap assaig previst.",
     to: "a",
@@ -38,6 +45,8 @@ const TEXTS = {
   en: {
     locale: "en-CA",
     practice: "Upcoming practices",
+    next: "Next practice:",
+    practicePage: "/entrainements/",
     presentation: "Upcoming performances",
     noPractice: "No practice is planned at the moment.",
     to: "to",
@@ -106,12 +115,17 @@ function format(timestamp, options) {
   }).format(new Date(timestamp * 1000));
 }
 
+const day = { weekday: "long", day: "numeric", month: "long" };
+const time = { hour: "numeric", minute: "2-digit" };
+
+function whenItStarts(event) {
+  return `${format(event.startDate, day)}, ${format(event.startDate, time)}`;
+}
+
 function when(event) {
-  const day = { weekday: "long", day: "numeric", month: "long" };
-  const time = { hour: "numeric", minute: "2-digit" };
   const startDay = format(event.startDate, day);
   const endDay = format(event.endDate, day);
-  const start = `${startDay}, ${format(event.startDate, time)}`;
+  const start = whenItStarts(event);
   if (event.endDate <= event.startDate) {
     return start;
   }
@@ -207,4 +221,26 @@ async function show() {
   main.removeAttribute("aria-busy");
 }
 
-show();
+// The line is an extra on the page that embeds it: when there is nothing to
+// say, or when the calendar cannot be read, it stays empty.
+async function showNext() {
+  document.documentElement.lang = lang;
+  try {
+    const events = await get(`/events?page=0&limit=${PRACTICES}&type=practice`);
+    const next = events.find((event) => event.cancelled !== 1);
+    if (next) {
+      const node = link(WEBSITE + texts.practicePage, `${texts.next} `);
+      node.target = "_top";
+      node.append(element("strong", "", whenItStarts(next)));
+      document.getElementById("agenda").replaceChildren(node);
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+if (document.documentElement.classList.contains("line")) {
+  showNext();
+} else {
+  show();
+}

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.30.0] - 2026-12-22
+
+### Added
+
+- `/agenda/next.html`: only one line with the date and time of the next practice, in French, Catalan or English, to embed over the photo of the home page of the website. It leads to the page of the website about the practices. Cancelled practices are skipped; without any practice, or when the calendar cannot be read, it stays empty.
+
 ## [1.29.0] - 2026-12-22
 
 ### Added
