@@ -239,8 +239,20 @@ async function showNext() {
   }
 }
 
+// The page that embeds this one cannot see its height: tell it, now and each
+// time it changes ("À savoir" opened, narrower screen...). See the README.
+function shareHeight() {
+  new ResizeObserver(() => {
+    const { height } = document.body.getBoundingClientRect();
+    window.parent.postMessage({ agendaHeight: Math.ceil(height) }, "*");
+  }).observe(document.body);
+}
+
 if (document.documentElement.classList.contains("line")) {
   showNext();
 } else {
+  if (window.parent !== window) {
+    shareHeight();
+  }
   show();
 }
