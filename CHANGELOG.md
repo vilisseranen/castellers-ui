@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.31.0] - 2026-12-22
+
+### Added
+
+- Public agenda: the page sends its height to the website that embeds it, so that the frame fits its content instead of leaving an empty space under it.
+
 ## [1.30.1] - 2026-12-22
 
 ### Fixed
