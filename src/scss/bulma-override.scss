@@ -55,6 +55,8 @@ $colors: map-merge($colors, (
 
 
 // Other components customization
+// Under this width, the menu does not fit in one line: show the burger instead.
+$navbar-breakpoint: $widescreen;
 $navbar-background-color: $beige;
 $navbar-item-hover-background-color: $beige-dark;
 $navbar-item-hover-color: black;

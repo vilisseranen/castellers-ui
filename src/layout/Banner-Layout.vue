@@ -67,18 +67,6 @@
           </span>
         </router-link>
         <router-link
-          :to="{ name: 'Badges' }"
-          v-if="this.type === 'admin'"
-          class="navbar-item"
-        >
-          <span class="icon">
-            <i class="fa fa-medal"></i>
-          </span>
-          <span>
-            {{ $t("routes.badges") }}
-          </span>
-        </router-link>
-        <router-link
           :to="{ name: 'DuesInfo' }"
           v-if="this.uuid"
           class="navbar-item"
@@ -90,52 +78,64 @@
             {{ $t("routes.duesInfo") }}
           </span>
         </router-link>
-        <router-link
-          :to="{ name: 'Dues' }"
+        <div
           v-if="this.type === 'admin'"
-          class="navbar-item"
+          class="navbar-item has-dropdown is-hoverable"
         >
-          <span class="icon">
-            <i class="fa fa-coins"></i>
-          </span>
-          <span>
-            {{ $t("routes.dues") }}
-          </span>
-        </router-link>
-        <router-link
-          :to="{ name: 'Summary' }"
-          v-if="this.type === 'admin'"
-          class="navbar-item"
-        >
-          <span class="icon">
-            <i class="fa fa-table"></i>
-          </span>
-          <span>
-            {{ $t("routes.summary") }}
-          </span>
-        </router-link>
-        <router-link
-          :to="{ name: 'Castells' }"
-          v-if="this.type === 'admin'"
-          class="navbar-item"
-        >
-          <span class="icon">
-            <i class="fa fa-chess-rook"></i>
-          </span>
-          <span> Castells </span>
-        </router-link>
-        <router-link
-          :to="{ name: 'Reports' }"
-          v-if="this.type === 'admin'"
-          class="navbar-item"
-        >
-          <span class="icon">
-            <i class="fa fa-chart-column"></i>
-          </span>
-          <span>
-            {{ $t("routes.reports") }}
-          </span>
-        </router-link>
+          <a
+            class="navbar-link"
+            :class="{ 'is-active': managing }"
+            tabindex="0"
+            aria-haspopup="true"
+          >
+            <span class="icon">
+              <i class="fa fa-gear"></i>
+            </span>
+            <span>
+              {{ $t("routes.manage") }}
+            </span>
+          </a>
+          <div class="navbar-dropdown">
+            <router-link :to="{ name: 'Badges' }" class="navbar-item">
+              <span class="icon">
+                <i class="fa fa-medal"></i>
+              </span>
+              <span>
+                {{ $t("routes.badges") }}
+              </span>
+            </router-link>
+            <router-link :to="{ name: 'Dues' }" class="navbar-item">
+              <span class="icon">
+                <i class="fa fa-coins"></i>
+              </span>
+              <span>
+                {{ $t("routes.dues") }}
+              </span>
+            </router-link>
+            <router-link :to="{ name: 'Summary' }" class="navbar-item">
+              <span class="icon">
+                <i class="fa fa-table"></i>
+              </span>
+              <span>
+                {{ $t("routes.summary") }}
+              </span>
+            </router-link>
+            <router-link :to="{ name: 'Castells' }" class="navbar-item">
+              <span class="icon">
+                <i class="fa fa-chess-rook"></i>
+              </span>
+              <span> Castells </span>
+            </router-link>
+            <router-link :to="{ name: 'Reports' }" class="navbar-item">
+              <span class="icon">
+                <i class="fa fa-chart-column"></i>
+              </span>
+              <span>
+                {{ $t("routes.reports") }}
+              </span>
+            </router-link>
+          </div>
+        </div>
       </div>
       <div class="navbar-end">
         <div class="navbar-item">
@@ -166,12 +166,36 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 
+// Pages in the "manage" dropdown.
+const MANAGE_ROUTES = [
+  "Badges",
+  "Dues",
+  "Summary",
+  "Castells",
+  "CastellAdd",
+  "castellEdit",
+  "Reports",
+];
+
 export default {
   computed: {
     ...mapGetters(["uuid", "type"]),
     routeName() {
       const { path } = this.$route;
       return path.split("/")[1].toLowerCase();
+    },
+    managing() {
+      return MANAGE_ROUTES.includes(this.$route.name);
+    },
+  },
+  watch: {
+    // Close the menus once a page is chosen: the dropdown stays open as long as
+    // one of its links has the focus.
+    $route() {
+      this.burgerActive = false;
+      if (this.$el.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
     },
   },
   data: function () {

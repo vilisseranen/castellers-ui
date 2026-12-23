@@ -464,8 +464,9 @@
     "deleteConfirm": "Delete the template \"{title}\"?"
   },
   "routes": {
-    "events": "Presentations and practices",
+    "events": "Events",
     "members": "Members",
+    "manage": "Manage",
     "myBadges": "My badges",
     "badges": "Badges",
     "summary": "Summary",

@@ -1,7 +1,7 @@
 {
   "bannerLayout": {
     "connect": "Se connecter",
-    "disconnect": "Déconnection",
+    "disconnect": "Déconnexion",
     "profile": "Mon profil",
     "title": "Les castellers de Montréal"
   },
@@ -465,8 +465,9 @@
     "deleteConfirm": "Supprimer le modèle « {title} » ?"
   },
   "routes": {
-    "events": "Présentations et pratiques",
+    "events": "Évènements",
     "members": "Les membres",
+    "manage": "Gestion",
     "myBadges": "Mes badges",
     "badges": "Badges",
     "summary": "Participation",

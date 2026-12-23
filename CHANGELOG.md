@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.30.1] - 2026-12-22
+
+### Fixed
+
+- Menu: with an admin account it was wider than most screens, and its right end (profile, log out) was cut. The five entries only for admins (badges, dues, participation, castells, reports) are now in a "Gestion" dropdown. On medium screens (1216 to 1599 px) the title next to the logo is hidden; under 1216 px (1024 before) the burger menu is used.
+- Menu: "Présentations et pratiques" is now "Évènements" ("Events" in English, as in Catalan), and "Déconnection" is spelled "Déconnexion".
+- The burger menu closes once a page is chosen.
+
 ## [1.30.0] - 2026-12-22
 
 ### Added
