@@ -19,9 +19,7 @@
           </svg>
           <i v-else class="fa" :class="c.icon"></i>
         </span>
-        <p class="has-text-weight-semibold">
-          {{ $t("dues.kindsShort." + c.kind) }}
-        </p>
+        <p class="dues-info-name">{{ $t(c.name) }}</p>
         <p class="dues-info-amount">{{ formatAmount(c.amount) }}</p>
         <p class="is-size-7">{{ formatDate(c.dueDate) }}</p>
         <span v-if="c.tag" class="tag mt-2" :class="c.tagClass">{{
@@ -149,6 +147,11 @@ export default {
         const status = this.statusOf(c);
         const isNext = c === next && (!status || status === "upcoming");
         const card = { ...c, icon: ICONS[c.kind], isNext, tag: "" };
+        // The full name: a newcomer does not know what "Cercle" stands for.
+        card.name =
+          c.kind === "cercle"
+            ? "duesInfo.cercleCard"
+            : "dues.kindsShort." + c.kind;
         if (isNext) {
           card.tag = "duesInfo.next";
           card.tagClass = "is-info";
@@ -251,6 +254,9 @@ export default {
   }
 }
 .dues-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   border: 2px solid transparent;
   border-radius: 12px;
   padding: 0.75rem;
@@ -285,6 +291,12 @@ export default {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
+}
+/* The names take one or two lines: the amounts stay aligned. */
+.dues-info-name {
+  flex-grow: 1;
+  font-weight: 600;
+  line-height: 1.3;
 }
 .dues-info-amount {
   font-size: 1.5rem;

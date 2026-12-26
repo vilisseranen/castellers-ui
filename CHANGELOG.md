@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.32.1] - 2026-12-26
+
+### Changed
+
+- "Combien ça coûte": written for someone who knows nothing of the colla. The Cercle culturel catalan is called by its full name on its card, in the titles and for newcomers, and paying in person no longer mentions "la cueillette".
+
 ## [1.32.0] - 2026-12-26
 
 ### Changed
