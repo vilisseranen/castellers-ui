@@ -309,7 +309,7 @@
     "noCollections": "Els imports i les dates d'aquesta temporada encara no s'han publicat.",
     "next": "Següent",
     "cercleTitle": "Per què el Cercle cultural català?",
-    "cercleText": "Els Castellers de Montréal formen part del Cercle cultural català, que demana que els nostres membres hi estiguin inscrits. Per a la canalla, almenys un dels pares ha de ser membre del Cercle. La inscripció es renova cada tardor.",
+    "cercleText": "Els Castellers de Montréal en formen part, i el Cercle demana que els nostres membres hi estiguin inscrits. Per a la canalla, almenys un dels pares ha de ser membre del Cercle. La inscripció es renova cada tardor.",
     "newTitle": "Acabes d'arribar?",
     "newText": "Comença per inscriure't al Cercle cultural català ({amount}). Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
     "newTextNoAmount": "Comença per inscriure't al Cercle cultural català. Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
@@ -322,7 +322,9 @@
     "copied": "Copiat",
     "yearText": "Hivern, primavera i estiu de cop: {amount}",
     "whoText": "La canalla i els convidats no paguen quota. Per a la canalla, almenys un dels pares ha de ser membre del Cercle cultural català.",
-    "cercleCard": "Cercle cultural català"
+    "cercleCard": "Cercle cultural català",
+    "cercleAbout": "El Cercle cultural català del Quebec és una entitat sense ànim de lucre que reuneix una comunitat al voltant de la promoció de la cultura catalana.",
+    "cercleSite": "Visita el web del Cercle"
   },
   "eventDues": {
     "switch": "Recaptació de quota",

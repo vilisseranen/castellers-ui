@@ -405,7 +405,7 @@
     "noCollections": "The amounts and dates of this season are not published yet.",
     "next": "Next",
     "cercleTitle": "Why the Cercle culturel catalan?",
-    "cercleText": "The Castellers de Montréal belong to the Cercle culturel catalan, which asks that our members join it. For children, at least one parent must be a member of the Cercle. The membership is renewed every autumn.",
+    "cercleText": "The Castellers de Montréal belong to it, and the Cercle asks that our members join. For children, at least one parent must be a member of the Cercle. The membership is renewed every autumn.",
     "newTitle": "New here?",
     "newText": "Start by joining the Cercle culturel catalan ({amount}). This membership replaces the dues of the current period: you do not pay both.",
     "newTextNoAmount": "Start by joining the Cercle culturel catalan. This membership replaces the dues of the current period: you do not pay both.",
@@ -418,7 +418,9 @@
     "copied": "Copied",
     "yearText": "Winter, spring and summer at once: {amount}",
     "whoText": "Children and guests do not pay dues. For children, at least one parent must be a member of the Cercle culturel catalan.",
-    "cercleCard": "Cercle culturel catalan"
+    "cercleCard": "Cercle culturel catalan",
+    "cercleAbout": "The Cercle culturel catalan du Québec is a non-profit organization that brings a community together around the promotion of Catalan culture.",
+    "cercleSite": "Visit the website of the Cercle"
   },
   "eventDues": {
     "switch": "Dues collection",

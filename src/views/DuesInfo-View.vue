@@ -33,7 +33,13 @@
 
     <div class="box">
       <p class="title is-5">{{ $t("duesInfo.cercleTitle") }}</p>
-      <p>{{ $t("duesInfo.cercleText") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleAbout") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleText") }}</p>
+      <p>
+        <a :href="cercleSite" target="_blank" rel="noopener noreferrer">{{
+          $t("duesInfo.cercleSite")
+        }}</a>
+      </p>
     </div>
 
     <div class="box">
@@ -94,6 +100,10 @@
 import { mapActions, mapGetters } from "vuex";
 import duesHelper from "../api/duesHelper";
 
+// The website of the Cercle culturel catalan du Québec. The page where one
+// joins is a setting of the dues.
+const CERCLE_SITE = "https://www.ccquebec.cat";
+
 const ICONS = {
   winter: "fa-snowflake",
   spring: "fa-seedling",
@@ -117,6 +127,7 @@ export default {
       firstVisit: 0,
       interacEmail: "",
       cercleUrl: "",
+      cercleSite: CERCLE_SITE,
       loaded: false,
       copied: false,
       canCopy: Boolean(navigator.clipboard),

@@ -10,7 +10,7 @@ The UI version is defined in [`package.json`](package.json) (`version` field).
 
 ### Changed
 
-- "Combien ça coûte": written for someone who knows nothing of the colla. The Cercle culturel catalan is called by its full name on its card, in the titles and for newcomers, and paying in person no longer mentions "la cueillette".
+- "Combien ça coûte": written for someone who knows nothing of the colla. The Cercle culturel catalan is called by its full name on its card, in the titles and for newcomers, and paying in person no longer mentions "la cueillette". The page also says what the Cercle is, with a link to its website.
 
 ## [1.32.0] - 2026-12-26
 
