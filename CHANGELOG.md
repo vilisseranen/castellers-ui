@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.32.0] - 2026-12-26
+
+### Changed
+
+- "Combien ça coûte": the page is easier to read. The total comes first, then one card per collection with its own color and icon, its amount and its date. The next collection stands out. Regular members and admins see on each card where they stand, instead of a link to their profile.
+- The address for Interac transfers has a button to copy it.
+- Shorter texts. New: what the dues pay for, why members join the Cercle culturel catalan, and that at least one parent of each child must be a member of it. The section for newcomers comes before how to pay.
+
 ## [1.31.0] - 2026-12-22
 
 ### Added
