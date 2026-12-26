@@ -32,17 +32,6 @@
     </div>
 
     <div class="box">
-      <p class="title is-5">{{ $t("duesInfo.cercleTitle") }}</p>
-      <p class="mb-3">{{ $t("duesInfo.cercleAbout") }}</p>
-      <p class="mb-3">{{ $t("duesInfo.cercleText") }}</p>
-      <p>
-        <a :href="cercleSite" target="_blank" rel="noopener noreferrer">{{
-          $t("duesInfo.cercleSite")
-        }}</a>
-      </p>
-    </div>
-
-    <div class="box">
       <p class="title is-5">{{ $t("duesInfo.newTitle") }}</p>
       <p>
         {{
@@ -59,6 +48,17 @@
           rel="noopener noreferrer"
           >{{ $t("dues.cercleJoin") }}</a
         >
+      </p>
+    </div>
+
+    <div class="box">
+      <p class="title is-5">{{ $t("duesInfo.cercleTitle") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleAbout") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleText") }}</p>
+      <p>
+        <a :href="cercleSite" target="_blank" rel="noopener noreferrer">{{
+          $t("duesInfo.cercleSite")
+        }}</a>
       </p>
     </div>
 
