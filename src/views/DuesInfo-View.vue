@@ -19,9 +19,7 @@
           </svg>
           <i v-else class="fa" :class="c.icon"></i>
         </span>
-        <p class="has-text-weight-semibold">
-          {{ $t("dues.kindsShort." + c.kind) }}
-        </p>
+        <p class="dues-info-name">{{ $t(c.name) }}</p>
         <p class="dues-info-amount">{{ formatAmount(c.amount) }}</p>
         <p class="is-size-7">{{ formatDate(c.dueDate) }}</p>
         <span v-if="c.tag" class="tag mt-2" :class="c.tagClass">{{
@@ -31,11 +29,6 @@
     </div>
     <div class="notification is-light" v-else-if="loaded">
       {{ $t("duesInfo.noCollections") }}
-    </div>
-
-    <div class="box">
-      <p class="title is-5">{{ $t("duesInfo.cercleTitle") }}</p>
-      <p>{{ $t("duesInfo.cercleText") }}</p>
     </div>
 
     <div class="box">
@@ -55,6 +48,17 @@
           rel="noopener noreferrer"
           >{{ $t("dues.cercleJoin") }}</a
         >
+      </p>
+    </div>
+
+    <div class="box">
+      <p class="title is-5">{{ $t("duesInfo.cercleTitle") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleAbout") }}</p>
+      <p class="mb-3">{{ $t("duesInfo.cercleText") }}</p>
+      <p>
+        <a :href="cercleSite" target="_blank" rel="noopener noreferrer">{{
+          $t("duesInfo.cercleSite")
+        }}</a>
       </p>
     </div>
 
@@ -96,6 +100,10 @@
 import { mapActions, mapGetters } from "vuex";
 import duesHelper from "../api/duesHelper";
 
+// The website of the Cercle culturel catalan du Québec. The page where one
+// joins is a setting of the dues.
+const CERCLE_SITE = "https://www.ccquebec.cat";
+
 const ICONS = {
   winter: "fa-snowflake",
   spring: "fa-seedling",
@@ -119,6 +127,7 @@ export default {
       firstVisit: 0,
       interacEmail: "",
       cercleUrl: "",
+      cercleSite: CERCLE_SITE,
       loaded: false,
       copied: false,
       canCopy: Boolean(navigator.clipboard),
@@ -149,6 +158,11 @@ export default {
         const status = this.statusOf(c);
         const isNext = c === next && (!status || status === "upcoming");
         const card = { ...c, icon: ICONS[c.kind], isNext, tag: "" };
+        // The full name: a newcomer does not know what "Cercle" stands for.
+        card.name =
+          c.kind === "cercle"
+            ? "duesInfo.cercleCard"
+            : "dues.kindsShort." + c.kind;
         if (isNext) {
           card.tag = "duesInfo.next";
           card.tagClass = "is-info";
@@ -251,6 +265,9 @@ export default {
   }
 }
 .dues-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   border: 2px solid transparent;
   border-radius: 12px;
   padding: 0.75rem;
@@ -285,6 +302,12 @@ export default {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
+}
+/* The names take one or two lines: the amounts stay aligned. */
+.dues-info-name {
+  flex-grow: 1;
+  font-weight: 600;
+  line-height: 1.3;
 }
 .dues-info-amount {
   font-size: 1.5rem;
