@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.32.2] - 2026-12-27
+
+### Changed
+
+- "Combien ça coûte": the card of the Cercle culturel catalan no longer has a maple leaf, which looked like the emblem of Canada. It has no icon.
+
 ## [1.32.1] - 2026-12-26
 
 ### Changed

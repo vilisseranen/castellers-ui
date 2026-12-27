@@ -13,11 +13,8 @@
         class="dues-info-card"
         :class="['is-' + c.kind, { 'is-next': c.isNext }]"
       >
-        <span class="dues-info-icon" aria-hidden="true">
-          <svg v-if="c.kind === 'cercle'" viewBox="0 0 512 512">
-            <path fill="currentColor" :d="mapleLeaf" />
-          </svg>
-          <i v-else class="fa" :class="c.icon"></i>
+        <span v-if="c.icon" class="dues-info-icon" aria-hidden="true">
+          <i class="fa" :class="c.icon"></i>
         </span>
         <p class="dues-info-name">{{ $t(c.name) }}</p>
         <p class="dues-info-amount">{{ formatAmount(c.amount) }}</p>
@@ -104,17 +101,12 @@ import duesHelper from "../api/duesHelper";
 // joins is a setting of the dues.
 const CERCLE_SITE = "https://www.ccquebec.cat";
 
+// The Cercle has no icon: a maple leaf looks like the emblem of Canada.
 const ICONS = {
   winter: "fa-snowflake",
   spring: "fa-seedling",
   summer: "fa-sun",
 };
-
-// canadian-maple-leaf, Font Awesome Free 7.3.1 by @fontawesome
-// (https://fontawesome.com/license/free, CC BY 4.0). It belongs to the brand
-// icons: drawn here, the app does not load that whole font for one icon.
-const MAPLE_LEAF =
-  "M383.8 351.7c2.5-2.5 105.2-92.4 105.2-92.4l-17.5-7.5c-10-4.9-7.4-11.5-5-17.4 2.4-7.6 20.1-67.3 20.1-67.3s-47.7 10-57.7 12.5c-7.5 2.4-10-2.5-12.5-7.5s-15-32.4-15-32.4-52.6 59.9-55.1 62.3c-10 7.5-20.1 0-17.6-10 0-10 27.6-129.6 27.6-129.6s-30.1 17.4-40.1 22.4c-7.5 5-12.6 5-17.6-5-5.1-7.5-42.7-79.8-42.7-79.8s-37.5 72.3-42.5 79.8c-5 10-10 10-17.6 5-10-5-40.1-22.4-40.1-22.4S183.3 182 183.3 192c2.5 10-7.5 17.5-17.6 10-2.5-2.5-55.1-62.3-55.1-62.3s-12.5 27.3-15 32.3-5 9.9-12.5 7.5C73 177 25.4 167 25.4 167S43 226.7 45.5 234.3c2.4 6 5 12.5-5 17.4L23 259.3s102.6 89.9 105.2 92.4c5.1 5 10 7.5 5.1 22.5-5.1 15-10.1 35.1-10.1 35.1s95.2-20.1 105.3-22.6c8.7-.9 18.3 2.5 18.3 12.5S241 512 241 512l30 0s-5.8-102.7-5.8-112.8 9.5-13.4 18.4-12.5c10 2.5 105.2 22.6 105.2 22.6s-5-20.1-10-35.1 0-17.5 5-22.5z";
 
 export default {
   name: "dues-info-view",
@@ -131,7 +123,6 @@ export default {
       loaded: false,
       copied: false,
       canCopy: Boolean(navigator.clipboard),
-      mapleLeaf: MAPLE_LEAF,
     };
   },
   computed: {
@@ -297,11 +288,6 @@ export default {
   line-height: 1;
   height: 1.5rem;
   margin-bottom: 0.5rem;
-}
-.dues-info-icon svg {
-  display: block;
-  width: 1.5rem;
-  height: 1.5rem;
 }
 /* The names take one or two lines: the amounts stay aligned. */
 .dues-info-name {
