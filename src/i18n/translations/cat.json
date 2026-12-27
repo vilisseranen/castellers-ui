@@ -229,13 +229,13 @@
     "adminTitle": "Registre de quotes",
     "season": "Temporada",
     "kinds": {
-      "cercle": "Inscripció al Cercle cultural català",
+      "cercle": "Inscripció al Casal català",
       "winter": "Quota d'hivern",
       "spring": "Quota de primavera",
       "summer": "Quota d'estiu"
     },
     "kindsShort": {
-      "cercle": "Cercle",
+      "cercle": "Casal",
       "winter": "Hivern",
       "spring": "Primavera",
       "summer": "Estiu"
@@ -274,7 +274,7 @@
     "paused": "En pausa",
     "memberCount": "Membres mostrats: {count}",
     "wholeYear": "Tot l'any (hivern, primavera, estiu)",
-    "cercleWarning": "La inscripció al Cercle no està pagada per a aquesta temporada. Segons el reglament, es paga primer: per a un membre nou, substitueix la quota del període, que cal marcar com a «Exempta».",
+    "cercleWarning": "La inscripció al Casal no està pagada per a aquesta temporada. Segons el reglament, es paga primer: per a un membre nou, substitueix la quota del període, que cal marcar com a «Exempta».",
     "note": "Nota (opcional)",
     "notePlaceholder": "Ex.: transferència rebuda el 3 de febrer",
     "history": "Historial",
@@ -289,17 +289,17 @@
     "searchHelp": "Sense cerca: només els membres actius. La cerca inclou tots els membres.",
     "attendanceOwn": "Presències confirmades des de la teva primera visita, el {date}: {count}.",
     "attendanceOther": "Presències confirmades des de la seva primera visita, el {date}: {count}.",
-    "cercleFirst": "La inscripció al Cercle cultural català ({amount}) es paga primer. Substitueix la quota del període en curs.",
+    "cercleFirst": "La inscripció al Casal català ({amount}) es paga primer. Substitueix la quota del període en curs.",
     "interacEmail": "Adreça per a les transferències Interac",
     "interacPlaceholder": "tresoreria{'@'}exemple.ca",
     "interacHelp": "Es mostra als membres a «Quant costa» i als recordatoris. Deixa-ho buit per no mostrar res.",
     "interacShort": "Transferència Interac:",
     "interacMissing": "adreça no definida",
-    "cercleUrl": "Pàgina d'inscripció al Cercle cultural català",
+    "cercleUrl": "Pàgina d'inscripció al Casal català",
     "cercleUrlHelp": "Enllaç que es proposa als nous membres a «Quant costa» i al seu perfil. Deixa-ho buit per no mostrar res.",
-    "cercleUrlShort": "Inscripció al Cercle:",
+    "cercleUrlShort": "Inscripció al Casal:",
     "cercleUrlMissing": "enllaç no definit",
-    "cercleJoin": "Inscriure's al Cercle cultural català",
+    "cercleJoin": "Inscriure's al Casal català",
     "settingsInvalid": "Les recaptacions s'han desat, però l'adreça Interac o l'enllaç d'inscripció no és vàlid."
   },
   "duesInfo": {
@@ -308,11 +308,11 @@
     "purpose": "Les quotes ajuden a pagar el gimnàs, les nostres assegurances i el nostre equipament.",
     "noCollections": "Els imports i les dates d'aquesta temporada encara no s'han publicat.",
     "next": "Següent",
-    "cercleTitle": "Per què el Cercle cultural català?",
-    "cercleText": "Els Castellers de Montréal en formen part, i el Cercle demana que els nostres membres hi estiguin inscrits. Per a la canalla, almenys un dels pares ha de ser membre del Cercle. La inscripció es renova cada tardor.",
+    "cercleTitle": "Per què el Casal català?",
+    "cercleText": "Els Castellers de Montréal en formen part, i el Casal demana que els nostres membres hi estiguin inscrits. Per a la canalla, almenys un dels pares ha de ser membre del Casal. La inscripció es renova cada tardor.",
     "newTitle": "Acabes d'arribar?",
-    "newText": "Comença per inscriure't al Cercle cultural català ({amount}). Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
-    "newTextNoAmount": "Comença per inscriure't al Cercle cultural català. Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
+    "newText": "Comença per inscriure't al Casal català ({amount}). Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
+    "newTextNoAmount": "Comença per inscriure't al Casal català. Aquesta inscripció substitueix la quota del període en curs: no pagues totes dues.",
     "howTitle": "Com pagar",
     "howInterac": "Preferentment per transferència Interac a",
     "howMessage": "Indica al missatge quina quota pagues, per exemple «Quota d'hivern».",
@@ -321,10 +321,10 @@
     "copy": "Copia",
     "copied": "Copiat",
     "yearText": "Hivern, primavera i estiu de cop: {amount}",
-    "whoText": "La canalla i els convidats no paguen quota. Per a la canalla, almenys un dels pares ha de ser membre del Cercle cultural català.",
-    "cercleCard": "Cercle cultural català",
-    "cercleAbout": "El Cercle cultural català del Quebec és una entitat sense ànim de lucre que reuneix una comunitat de catalans, catalanes i «catalanòfils» al voltant de la promoció de la cultura catalana.",
-    "cercleSite": "Visita el web del Cercle"
+    "whoText": "La canalla i els convidats no paguen quota. Per a la canalla, almenys un dels pares ha de ser membre del Casal català.",
+    "cercleCard": "Casal català",
+    "cercleAbout": "El Casal català del Quebec és una entitat sense ànim de lucre que reuneix una comunitat de catalans, catalanes i «catalanòfils» al voltant de la promoció de la cultura catalana.",
+    "cercleSite": "Visita el web del Casal"
   },
   "eventDues": {
     "switch": "Recaptació de quota",
@@ -420,8 +420,8 @@
       "help": "Les persones que van venir per primera vegada durant l'any: quantes vegades han tornat?"
     },
     "notCercle": {
-      "title": "Encara no inscrits al Cercle",
-      "help": "Membres que han vingut durant la temporada i no estan inscrits al Cercle culturel catalan per a aquesta temporada."
+      "title": "Encara no inscrits al Casal",
+      "help": "Membres que han vingut durant la temporada i no estan inscrits al Casal català per a aquesta temporada."
     },
     "dues": {
       "title": "Estat de les quotes",
@@ -458,7 +458,7 @@
       "after3": "tornats després de 3 mesos",
       "after6": "tornats després de 6 mesos",
       "stillComing": "encara vénen",
-      "notCercle": "no inscrits al Cercle",
+      "notCercle": "no inscrits al Casal",
       "concerned": "membres afectats",
       "collected": "anotat com a pagat",
       "unpaidAttendees": "presents a recordar",
@@ -531,7 +531,7 @@
       "reliability": "«Fiabilitat»: la part dels «sí» en què la persona va venir de debò.",
       "dropping": "Membres actius que han vingut a almenys 3 assajos en els darrers 6 mesos, però a cap en les darreres 4 setmanes.",
       "newcomers": "«Encara ve»: ha vingut en els darrers 60 dies. «Tornat després d'1 mes»: ha vingut almenys una vegada 1 mes o més després de la primera vinguda.",
-      "noCercle": "No hi ha cap recollida d'inscripció al Cercle per a aquesta temporada.",
+      "noCercle": "No hi ha cap recollida d'inscripció al Casal per a aquesta temporada.",
       "notCercle": "Sense la canalla ni els convidats. Es compten les vingudes a tota mena d'esdeveniments.",
       "noDues": "No hi ha cap recollida per a aquesta temporada.",
       "dues": "«No pagat» compta els membres actius (sense canalla ni convidats) que no han pagat ni han estat exempts.",
