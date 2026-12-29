@@ -400,8 +400,10 @@
   },
   "duesInfo": {
     "title": "How much does it cost",
-    "totalHelp": "at most, for the whole year",
+    "intro": "We collect dues throughout the year to fund our activity.",
     "purpose": "The dues help pay for the gym, our insurance and our equipment.",
+    "totalBefore": "In total, they do not exceed",
+    "totalAfter": "per year.",
     "noCollections": "The amounts and dates of this season are not published yet.",
     "next": "Next",
     "cercleTitle": "Why the Cercle culturel catalan?",
