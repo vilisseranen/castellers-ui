@@ -304,8 +304,10 @@
   },
   "duesInfo": {
     "title": "Quant costa",
-    "totalHelp": "com a màxim, per a tot l'any",
+    "intro": "Recollim quotes al llarg de l'any per finançar la nostra activitat.",
     "purpose": "Les quotes ajuden a pagar el gimnàs, les nostres assegurances i el nostre equipament.",
+    "totalBefore": "En total, no superen els",
+    "totalAfter": "l'any.",
     "noCollections": "Els imports i les dates d'aquesta temporada encara no s'han publicat.",
     "next": "Següent",
     "cercleTitle": "Per què el Casal català?",

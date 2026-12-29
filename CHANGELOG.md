@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The UI version is defined in [`package.json`](package.json) (`version` field).
 
+## [1.32.3] - 2026-12-29
+
+### Changed
+
+- "Combien ça coûte": the page opens by saying that dues are collected throughout the year to fund the activity, and what they pay for. The most they add up to in a year comes next.
+
 ## [1.32.2] - 2026-12-27
 
 ### Changed

@@ -1,10 +1,12 @@
 <template>
   <div class="dues-info">
     <p class="title is-4">{{ $t("duesInfo.title") }}</p>
-    <p class="dues-info-total" v-if="collections.length">
-      <strong>{{ formatAmount(total) }}</strong> {{ $t("duesInfo.totalHelp") }}
+    <p>{{ $t("duesInfo.intro") }}</p>
+    <p class="mb-3">{{ $t("duesInfo.purpose") }}</p>
+    <p class="dues-info-total mb-4" v-if="collections.length">
+      {{ $t("duesInfo.totalBefore") }}
+      <strong>{{ formatAmount(total) }}</strong> {{ $t("duesInfo.totalAfter") }}
     </p>
-    <p class="mb-4">{{ $t("duesInfo.purpose") }}</p>
 
     <div class="dues-info-cards" v-if="cards.length">
       <div
@@ -241,8 +243,9 @@ export default {
   max-width: 800px;
 }
 .dues-info-total strong {
-  font-size: 2.25rem;
+  font-size: 1.75rem;
   line-height: 1.2;
+  white-space: nowrap;
 }
 .dues-info-cards {
   display: grid;
